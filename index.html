@@ -1,0 +1,2479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>North Pole Code Academy - Python & AI Holiday Recap</title>
+  <!-- Tailwind CSS for responsive layout & utilities -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Kid-friendly Google Fonts: Fredoka (headings), Nunito (body), Fira Code (code) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500;600;700&family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --xmas-red: #c0392b;
+      --xmas-green: #1e8449;
+      --xmas-gold: #f1c40f;
+      --snow-white: #ffffff;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(160deg, #991b1b 0%, #b91c1c 35%, #14532d 100%);
+      background-attachment: fixed;
+      min-height: 100vh;
+      color: #1e293b;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    h1, h2, h3, .font-display { font-family: 'Fredoka', sans-serif; }
+    code, pre, .font-code { font-family: 'Fira Code', monospace; }
+
+    /* Keyboard focus ring (accessibility) */
+    :focus-visible { outline: 3px solid #facc15; outline-offset: 2px; }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { scrollbar-width: none; }
+
+    /* Candy Cane Border Accent */
+    .candy-cane-bar {
+      height: 10px;
+      background: repeating-linear-gradient(
+        -45deg,
+        #dc2626, #dc2626 12px,
+        #ffffff 12px, #ffffff 24px,
+        #16a34a 24px, #16a34a 36px,
+        #ffffff 36px, #ffffff 48px
+      );
+    }
+
+    /* Animated Snowflakes + Confetti Canvases */
+    #snow-canvas, #confetti-canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+    }
+    #snow-canvas { z-index: 1; }
+    #confetti-canvas { z-index: 45; }
+
+    /* Kahoot-style 3D tactile buttons */
+    .kahoot-btn {
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+    }
+    .kahoot-btn:hover:not(:disabled) { transform: translateY(-2px); filter: brightness(1.05); }
+    .kahoot-btn:active:not(:disabled) { transform: translateY(3px); }
+    .kahoot-red    { background-color: #e21b3c; box-shadow: 0 5px 0 #9f122a; }
+    .kahoot-blue   { background-color: #1368ce; box-shadow: 0 5px 0 #0c468c; }
+    .kahoot-yellow { background-color: #d89e00; box-shadow: 0 5px 0 #966e00; }
+    .kahoot-green  { background-color: #26890c; box-shadow: 0 5px 0 #185807; }
+
+    /* IDE Snapshot Window */
+    .code-window {
+      background: #1e2433;
+      border-radius: 16px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+      border: 2px solid #334155;
+      overflow: hidden;
+    }
+    .code-window-header {
+      background: #141824;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #2d3748;
+    }
+
+    /* "What the computer shows" terminal */
+    .terminal-box {
+      background: #0b1210;
+      border: 2px solid #166534;
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .terminal-head {
+      background: #052e16;
+      color: #86efac;
+      font-weight: 800;
+      font-size: 0.75rem;
+      padding: 6px 14px;
+      letter-spacing: 0.03em;
+    }
+    .terminal-body {
+      color: #bbf7d0;
+      padding: 10px 14px;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.95rem;
+      white-space: pre-wrap;
+      line-height: 1.6;
+    }
+
+    /* Syntax Highlighting Colors */
+    .tok-kw  { color: #ff79c6; font-weight: 600; }
+    .tok-fn  { color: #50fa7b; }
+    .tok-str { color: #f1fa8c; }
+    .tok-num { color: #bd93f9; }
+    .tok-com { color: #7f8ea3; font-style: italic; }
+    .tok-cls { color: #8be9fd; font-weight: 600; }
+
+    /* Inline Fill-in-the-blank input */
+    .blank-input {
+      background: #0f172a;
+      color: #fde047;
+      border: 2px dashed #38bdf8;
+      border-radius: 8px;
+      padding: 2px 10px;
+      font-family: 'Fira Code', monospace;
+      font-weight: 700;
+      font-size: 0.95rem;
+      min-width: 95px;
+      max-width: 170px;
+      text-align: center;
+      outline: none;
+      transition: all 0.2s;
+    }
+    .blank-input:focus {
+      border-style: solid;
+      border-color: #facc15;
+      box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.3);
+    }
+    .blank-input.correct { border-color: #22c55e; background: #14532d; color: #86efac; }
+    .blank-input.wrong   { border-color: #ef4444; background: #7f1d1d; color: #fecaca; }
+
+    /* Animations */
+    @keyframes popIn {
+      0%   { opacity: 0; transform: scale(0.94) translateY(8px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop { animation: popIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50%      { transform: translateY(-6px); }
+    }
+    .animate-float { animation: floatSlow 3s ease-in-out infinite; }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+    .animate-shake { animation: shake 0.3s ease-in-out; }
+
+    /* Respect "reduce motion" settings */
+    @media (prefers-reduced-motion: reduce) {
+      .animate-pop, .animate-float, .animate-shake { animation: none !important; }
+      .kahoot-btn { transition: none; }
+    }
+
+    /* Print styling for Certificate */
+    @media print {
+      body { background: #ffffff !important; }
+      #snow-canvas, #confetti-canvas, header, #sleigh-tracker-bar, #chapter-nav-strip, .no-print, footer {
+        display: none !important;
+      }
+      #certificate-card {
+        box-shadow: none !important;
+        border: 6px double #b91c1c !important;
+        margin: 0 !important;
+        width: 100% !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-300 selection:text-red-900">
+  <!-- Falling Snow + Confetti Canvases -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Screen-reader live announcements -->
+  <div id="sr-live" class="sr-only" aria-live="polite"></div>
+
+  <!-- Main App Shell -->
+  <div class="relative z-10 min-h-screen flex flex-col">
+    <div class="candy-cane-bar w-full"></div>
+
+    <!-- Festive Sticky Header -->
+    <header class="bg-red-950/90 backdrop-blur-md border-b-2 border-amber-400/50 text-white sticky top-0 z-30 shadow-lg">
+      <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+        <!-- Brand / Logo -->
+        <button onclick="goHome()" class="flex items-center gap-3 text-left group focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 rounded-xl">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-300 to-amber-500 flex items-center justify-center shadow-md group-hover:scale-105 transition">
+            <svg viewBox="0 0 64 64" class="w-8 h-8" aria-hidden="true">
+              <path d="M16 26 L32 6 L48 26 Z" fill="#dc2626" />
+              <circle cx="32" cy="6" r="5" fill="#ffffff" />
+              <rect x="13" y="24" width="38" height="7" rx="3.5" fill="#ffffff" />
+              <circle cx="32" cy="43" r="14" fill="#d97706" />
+              <circle cx="27" cy="40" r="2" fill="#1e293b" />
+              <circle cx="37" cy="40" r="2" fill="#1e293b" />
+              <circle cx="32" cy="45" r="4" fill="#ef4444" />
+            </svg>
+          </div>
+          <div>
+            <div class="font-display text-lg sm:text-xl font-bold tracking-wide text-amber-300 leading-tight" id="ui-brand-title">North Pole Code Academy</div>
+            <div class="text-xs text-red-200 font-semibold" id="ui-brand-sub">Holiday Python & AI Adventure</div>
+          </div>
+        </button>
+
+        <!-- Right Controls: Score + Sound + Language Toggle -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <div class="bg-emerald-900/90 border border-emerald-400/50 px-3 py-1.5 rounded-xl flex items-center gap-1.5 shadow-inner">
+            <span class="text-lg" aria-hidden="true">⭐</span>
+            <span class="font-display font-bold text-amber-300 text-base sm:text-lg" id="ui-score-val">0</span>
+            <span class="text-xs text-emerald-200 hidden sm:inline" id="ui-score-label">Stars</span>
+          </div>
+
+          <button id="btn-sound" onclick="toggleSound()" class="bg-red-900/90 border border-red-400/40 rounded-xl w-10 h-10 flex items-center justify-center text-lg shadow-inner hover:bg-red-800 transition cursor-pointer"></button>
+
+          <div class="bg-red-900/90 p-1 rounded-xl border border-red-400/40 flex items-center shadow-inner" role="group" aria-label="Language Switcher">
+            <button id="btn-lang-en" onclick="setLanguage('en')" class="px-2.5 py-1 rounded-lg text-xs sm:text-sm font-bold transition flex items-center gap-1"><span>🇬🇧</span><span>EN</span></button>
+            <button id="btn-lang-ro" onclick="setLanguage('ro')" class="px-2.5 py-1 rounded-lg text-xs sm:text-sm font-bold transition flex items-center gap-1"><span>🇷🇴</span><span>RO</span></button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Sleigh Progress Tracker & Chapter Map Strip -->
+    <div id="sleigh-tracker-bar" class="hidden bg-white/95 border-b-2 border-red-200 shadow-sm">
+      <div class="max-w-5xl mx-auto px-4 py-3">
+        <div class="flex items-center justify-between text-xs font-bold text-slate-600 mb-1">
+          <span id="ui-tracker-label">Santa's Sleigh Journey to the Christmas Tree</span>
+          <span id="ui-tracker-pct" class="text-emerald-700">0%</span>
+        </div>
+        <div class="relative h-7 bg-sky-100 rounded-full border border-sky-200 flex items-center px-3 overflow-hidden">
+          <div class="absolute bottom-0 left-0 right-0 h-2 bg-white"></div>
+          <div id="sleigh-progress-fill" class="absolute left-0 top-0 bottom-0 bg-gradient-to-r from-emerald-400 to-green-500 transition-all duration-500 rounded-l-full" style="width: 5%;"></div>
+          <div id="sleigh-mover" class="relative z-10 transition-all duration-500 flex items-center gap-0.5 text-base sm:text-lg drop-shadow" style="left: 0%;">
+            <span>🛷</span><span>🦌</span>
+          </div>
+          <div class="ml-auto relative z-10 text-lg">🎄</div>
+        </div>
+        <div id="chapter-nav-strip" class="flex items-center gap-1.5 overflow-x-auto pt-2.5 pb-1 no-scrollbar"></div>
+      </div>
+    </div>
+
+    <!-- Main Dynamic View Container -->
+    <main id="app-main" class="flex-1 max-w-4xl w-full mx-auto px-4 py-6 sm:py-8"></main>
+
+    <footer class="text-center text-xs text-red-100/80 py-4 px-4 no-print">
+      <span id="ui-footer-text">Made with 🎄 & 🐍 for Young Coders • Have a Magical Winter Holiday!</span>
+    </footer>
+  </div>
+
+  <!-- Custom Toast Notification Box (Never uses alert()) -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-2xl border-2 border-amber-400 flex items-center gap-3 animate-pop" role="status">
+    <span id="toast-icon" class="text-2xl">🎄</span>
+    <span id="toast-msg" class="text-sm font-semibold"></span>
+  </div>
+
+  <script>
+    /* ============================================================================
+       1. BILINGUAL UI DICTIONARY (ENGLISH & ROMANIAN)
+       ============================================================================ */
+    const UI_TEXT = {
+      en: {
+        brandTitle: "North Pole Code Academy",
+        brandSub: "Holiday Python & AI Adventure",
+        stars: "Stars",
+        trackerLabel: "Santa's Sleigh Journey to the Christmas Tree",
+        footerText: "Made with 🎄 & 🐍 for Young Coders • Have a Magical Winter Holiday!",
+        soundOn: "Sound on (tap to mute)",
+        soundOff: "Sound off (tap to turn on)",
+        welcomeBadge: "🎅 Holiday Special • Ages 10–11",
+        welcomeHeadline: "Help Save Christmas with Python & AI Smarts!",
+        welcomeDesc: "Welcome, Junior Elf Coder! Before winter vacation begins, Santa needs your help checking the toy machines, sorting the Nice List, and spotting tricky AI messages. Each chapter starts with a quick mini-lesson followed by fun challenges!",
+        welcomeStats: "{ch} chapters · {q} challenges",
+        welcomeBack: "Welcome back, {name}! 🎉",
+        nameLabel: "What is your Elf Coder Name?",
+        namePlaceholder: "e.g., Alex or Elf Maya...",
+        defaultElfName: "Junior Elf Coder",
+        startBtn: "🚀 Start the Holiday Adventure!",
+        continueBtn: "▶️ Continue where I left off",
+        resetBtn: "🗑️ Start over (erase my progress)",
+        resetConfirm: "⚠️ Tap again to erase everything",
+        resetDone: "Progress erased. Fresh start!",
+        jumpLabel: "Or jump straight to any chapter:",
+        lessonBadge: "📖 Elf Mini-Lesson",
+        exampleTitle: "🔍 Look at this Python Example:",
+        outputTitle: "▶ What the computer shows:",
+        tipTitle: "💡 Elf Tip: Watch out!",
+        startQuizBtn: "🎯 Ready! Start Chapter Questions",
+        questionCounter: "Question {curr} of {total}",
+        typeKahoot: "⚡ What Will This Code Print?",
+        typeBlank: "🧩 Fill in the Missing Code",
+        typeBug: "🐞 Find the Bug!",
+        typeAI: "🤖 North Pole Cyber-Elf Check",
+        bugPrompt: "👆 Click the line that has the mistake:",
+        keyHint: "Tip: press the number keys on your keyboard to answer fast!",
+        wordBankLabel: "💡 Helpful Word Bank (click a chip or type in the box):",
+        checkBtn: "✨ Check My Answer",
+        tryAgainBtn: "🔄 Try Again!",
+        nextQuestionBtn: "Next Question ➡️",
+        finishChapterBtn: "🎁 Finish Chapter!",
+        hintTitle: "🦌 Rudolph's Helpful Hint (Attempt 1):",
+        correctTitle: "🌟 Ho-Ho-Hooray! Awesome Job!",
+        revealedTitle: "🎄 Good Try! Here's How It Works:",
+        whyLabel: "Why? ",
+        blankEmptyToast: "Type or click a word to fill in all the blanks first!",
+        chapterDoneTitle: "Chapter Complete! 🎉",
+        chapterDoneSub: "You earned more stars for Santa's Sleigh!",
+        chapterScoreText: "You got {right} out of {total} right on your first try!",
+        recapTitle: "🧠 What you learned:",
+        nextChapterBtn: "Continue to Next Chapter 🛷",
+        viewCertBtn: "🏆 Claim My Official Elf Certificate!",
+        certHeader: "OFFICIAL NORTH POLE CERTIFICATE",
+        certSub: "Python Programming & AI Safety Graduate",
+        certPresentedTo: "This festive diploma is proudly awarded to",
+        certBody: "For completing all 8 Holiday Coding & AI Literacy Chapters with curiosity, creativity, and true North Pole spirit!",
+        certTotalStars: "Total Stars Earned",
+        certChaptersDone: "Chapters Completed",
+        certRankLabel: "Your Elf Rank",
+        certDate: "Awarded on {date}",
+        rankMaster: "🥇 Master Elf Coder",
+        rankSenior: "🥈 Senior Elf Coder",
+        rankRising: "🥉 Rising Elf Coder",
+        certBreakdownTitle: "📊 Chapter-by-Chapter Elf Report:",
+        printCertBtn: "🖨️ Print / Save Certificate",
+        restartBtn: "🔁 Play Again from Chapter 1",
+        reviewMistakesBtn: "📚 Practice Any Chapter Again",
+        aiQuestionPrompt: "Would you trust this message or action?",
+        aiYes: "👍 YES, I Trust It",
+        aiNo: "🛑 NO, Don't Trust It!",
+        chapterWord: "Ch."
+      },
+      ro: {
+        brandTitle: "Academia de Cod a Polului Nord",
+        brandSub: "Aventura de Crăciun în Python și AI",
+        stars: "Stele",
+        trackerLabel: "Călătoria Saniei lui Moș Crăciun spre Brad",
+        footerText: "Creat cu 🎄 & 🐍 pentru Tineri Programatori • Vacanță de Iarnă Minunată!",
+        soundOn: "Sunet pornit (apasă pentru a opri)",
+        soundOff: "Sunet oprit (apasă pentru a porni)",
+        welcomeBadge: "🎅 Ediție Specială de Crăciun • 10–11 Ani",
+        welcomeHeadline: "Salvează Crăciunul cu Python și Inteligența Artificială!",
+        welcomeDesc: "Bine ai venit, Micule Spiriduș Programator! Înainte de vacanța de iarnă, Moș Crăciun are nevoie de ajutorul tău să verifici mașinăriile de jucării, să sortezi Lista Copiilor Cuminți și să recunoști mesajele capcană de la AI. Fiecare capitol începe cu o mini-lecție clară!",
+        welcomeStats: "{ch} capitole · {q} provocări",
+        welcomeBack: "Bine ai revenit, {name}! 🎉",
+        nameLabel: "Care este numele tău de Spiriduș Programator?",
+        namePlaceholder: "ex: Andrei sau Spiridușa Maria...",
+        defaultElfName: "Mic Spiriduș Programator",
+        startBtn: "🚀 Începe Aventura de Crăciun!",
+        continueBtn: "▶️ Continuă de unde am rămas",
+        resetBtn: "🗑️ Începe de la zero (șterge progresul)",
+        resetConfirm: "⚠️ Apasă din nou ca să ștergi tot",
+        resetDone: "Progresul a fost șters. Începem din nou!",
+        jumpLabel: "Sau sari direct la orice capitol:",
+        lessonBadge: "📖 Mini-Lecția Spiridușilor",
+        exampleTitle: "🔍 Privește acest exemplu în Python:",
+        outputTitle: "▶ Ce afișează calculatorul:",
+        tipTitle: "💡 Sfatul Spiridușului: Ai grijă!",
+        startQuizBtn: "🎯 Sunt gata! Începe Întrebările",
+        questionCounter: "Întrebarea {curr} din {total}",
+        typeKahoot: "⚡ Ce va afișa acest cod?",
+        typeBlank: "🧩 Completează Codul Lipsă",
+        typeBug: "🐞 Găsește Greșeala!",
+        typeAI: "🤖 Verificarea Cyber-Spiridușului AI",
+        bugPrompt: "👆 Apasă pe linia care are greșeala:",
+        keyHint: "Sfat: apasă tastele cu cifre de pe tastatură ca să răspunzi rapid!",
+        wordBankLabel: "💡 Bancă de Cuvinte (apasă pe un cuvânt sau scrie în căsuță):",
+        checkBtn: "✨ Verifică Răspunsul",
+        tryAgainBtn: "🔄 Mai încearcă o dată!",
+        nextQuestionBtn: "Următoarea Întrebare ➡️",
+        finishChapterBtn: "🎁 Termină Capitolul!",
+        hintTitle: "🦌 Indiciul lui Rudolph (Încercarea 1):",
+        correctTitle: "🌟 Ho-Ho-Bravo! Super treabă!",
+        revealedTitle: "🎄 Bună încercare! Iată cum funcționează:",
+        whyLabel: "De ce? ",
+        blankEmptyToast: "Scrie sau apasă pe un cuvânt pentru a completa spațiile libere!",
+        chapterDoneTitle: "Capitol Terminat! 🎉",
+        chapterDoneSub: "Ai câștigat mai multe stele pentru Sania lui Moș Crăciun!",
+        chapterScoreText: "Ai răspuns corect din prima la {right} din {total} întrebări!",
+        recapTitle: "🧠 Ce ai învățat:",
+        nextChapterBtn: "Continuă la Capitolul Următor 🛷",
+        viewCertBtn: "🏆 Revendică Diploma Oficială de Spiriduș!",
+        certHeader: "CERTIFICAT OFICIAL AL POLULUI NORD",
+        certSub: "Absolvent de Programare Python & Siguranță AI",
+        certPresentedTo: "Această diplomă festivă se acordă cu mândrie lui",
+        certBody: "Pentru finalizarea tuturor celor 8 Capitole de Programare și Siguranță AI cu curiozitate, istețime și spirit autentic al Polului Nord!",
+        certTotalStars: "Total Stele Câștigate",
+        certChaptersDone: "Capitole Parcurse",
+        certRankLabel: "Gradul tău de Spiriduș",
+        certDate: "Acordată la {date}",
+        rankMaster: "🥇 Spiriduș Programator Maestru",
+        rankSenior: "🥈 Spiriduș Programator Avansat",
+        rankRising: "🥉 Spiriduș Programator în Ascensiune",
+        certBreakdownTitle: "📊 Raportul Spiridușului pe Capitole:",
+        printCertBtn: "🖨️ Printează / Salvează Diploma",
+        restartBtn: "🔁 Joacă din nou de la Capitolul 1",
+        reviewMistakesBtn: "📚 Exersează orice capitol din nou",
+        aiQuestionPrompt: "Ai avea încredere în acest mesaj sau acțiune?",
+        aiYes: "👍 DA, am încredere",
+        aiNo: "🛑 NU, nu am încredere!",
+        chapterWord: "Cap."
+      }
+    };
+
+    /* ============================================================================
+       2. COMPLETE CURRICULUM DATA (8 CHAPTERS: LESSON + QUESTIONS IN EN & RO)
+          Question types: "kahoot" | "blank" | "bug" | "ai"
+       ============================================================================ */
+    const CHAPTERS = [
+      /* --------------------------------------------------------------------------
+         CHAPTER 1: print() & Variables
+         -------------------------------------------------------------------------- */
+      {
+        id: 1,
+        icon: "🏷️",
+        shortTitle: { en: "print() & Variables", ro: "print() & Variabile" },
+        title: {
+          en: "Chapter 1: print() & Variables (Workshop Labels)",
+          ro: "Capitolul 1: print() și Variabile (Etichetele Atelierului)"
+        },
+        lesson: {
+          story: {
+            en: "In Santa's Workshop, elves put sticky labels on boxes to remember what's inside. In Python, a <b>variable</b> is just a labeled box that stores information (like a number or text)! And <b><code>print()</code></b> is like a loudspeaker that shows a message on the screen.",
+            ro: "În Atelierul lui Moș Crăciun, spiridușii pun etichete pe cutii ca să țină minte ce este înăuntru. În Python, o <b>variabilă</b> este exact o cutie cu etichetă care păstrează informații (un număr sau un text)! Iar <b><code>print()</code></b> este ca un megafon care afișează un mesaj pe ecran."
+          },
+          bullets: {
+            en: [
+              "Text (called a <b>string</b>) always wears quotation marks: <code>\"Rudolph\"</code>",
+              "Numbers do NOT need quotes: <code>toys = 12</code>",
+              "You can do math with variables: <code>toys + 3</code> equals <code>15</code>!"
+            ],
+            ro: [
+              "Textul (numit <b>string / șir de caractere</b>) poartă mereu ghilimele: <code>\"Rudolph\"</code>",
+              "Numerele NU au nevoie de ghilimele: <code>jucarii = 12</code>",
+              "Poți face calcule cu variabile: <code>jucarii + 3</code> este egal cu <code>15</code>!"
+            ]
+          },
+          code: `# Storing values in variables\nelf_name = "Buddy"\ncandy_canes = 5\nprint(elf_name)\nprint(candy_canes + 2)`,
+          output: { en: "Buddy\n7", ro: "Buddy\n7" },
+          tip: {
+            en: "<code>print(\"coins\")</code> shows the <i>word</i> coins, but <code>print(coins)</code> shows what is <i>inside the box</i> called coins. Quotes make all the difference!",
+            ro: "<code>print(\"coins\")</code> afișează <i>cuvântul</i> coins, dar <code>print(coins)</code> afișează ce este <i>în cutia</i> numită coins. Ghilimelele schimbă totul!"
+          },
+          recap: {
+            en: "print() shows things on the screen, variables are labeled boxes, and text needs quotes while numbers don't.",
+            ro: "print() afișează lucruri pe ecran, variabilele sunt cutii cu etichetă, iar textul are ghilimele, dar numerele nu."
+          }
+        },
+        questions: [
+          {
+            type: "kahoot",
+            context: {
+              en: "Elf Pip wrote these 3 lines of Python to count chocolate coins. Look closely at what is inside <code>print()</code>!",
+              ro: "Spiridușul Pip a scris aceste 3 linii de Python ca să numere bănuții de ciocolată. Privește atent ce se află în interiorul lui <code>print()</code>!"
+            },
+            code: `coins = 10\ncoins = coins + 5\nprint(coins)`,
+            options: [
+              { en: "10", ro: "10" },
+              { en: "15", ro: "15" },
+              { en: "coins + 5", ro: "coins + 5" },
+              { en: "105", ro: "105" }
+            ],
+            correctIndex: 1,
+            hint: {
+              en: "First, <code>coins</code> starts at 10. On line 2, Python adds 5 to <code>coins</code> and saves the new total back into the box!",
+              ro: "Mai întâi, <code>coins</code> începe de la 10. Pe linia 2, Python adună 5 la <code>coins</code> și salvează noul total înapoi în cutie!"
+            },
+            explanation: {
+              en: "<code>coins</code> started as 10, then <code>10 + 5</code> became <code>15</code>. Because <code>coins</code> has no quotes around it inside <code>print(coins)</code>, Python prints the number 15!",
+              ro: "<code>coins</code> a început cu 10, apoi <code>10 + 5</code> a devenit <code>15</code>. Deoarece <code>coins</code> nu are ghilimele în <code>print(coins)</code>, Python afișează numărul 15!"
+            }
+          },
+          {
+            type: "blank",
+            context: {
+              en: "Help Elf Trixie make the computer shout <b>Merry Christmas!</b> on the screen. Fill in the missing command!",
+              ro: "Ajut-o pe Spiridușa Trixie să facă calculatorul să afișeze <b>Merry Christmas!</b> pe ecran. Completează comanda lipsă!"
+            },
+            codeLines: [
+              `message = "Merry Christmas!"`,
+              `___BLANK_0___(message)`
+            ],
+            answers: ["print"],
+            wordBank: ["print", "show", "say", "input"],
+            hint: {
+              en: "Which Python keyword sends text out to the screen? It starts with the letter <b>p</b>!",
+              ro: "Ce cuvânt-cheie din Python trimite textul pe ecran? Începe cu litera <b>p</b>!"
+            },
+            explanation: {
+              en: "<code>print(message)</code> looks inside the variable <code>message</code> and prints <code>Merry Christmas!</code> to the screen.",
+              ro: "<code>print(message)</code> se uită în variabila <code>message</code> și afișează <code>Merry Christmas!</code> pe ecran."
+            }
+          },
+          {
+            type: "bug",
+            context: {
+              en: "Elf Pip's program should show Rudolph's name and his 12 toys, but it crashes! One line has a bug.",
+              ro: "Programul Spiridușului Pip ar trebui să afișeze numele lui Rudolph și cele 12 jucării ale lui, dar se blochează! O linie are o greșeală."
+            },
+            codeLines: [
+              `toys = 12`,
+              `deer = Rudolph`,
+              `print(deer)`,
+              `print(toys)`
+            ],
+            bugIndex: 1,
+            hint: {
+              en: "Which values are <i>text</i>? Text is the only thing that must wear quotation marks!",
+              ro: "Care valori sunt <i>text</i>? Doar textul trebuie să poarte ghilimele!"
+            },
+            explanation: {
+              en: "<code>Rudolph</code> is text, so it needs quotes: <code>deer = \"Rudolph\"</code>. Without quotes, Python thinks Rudolph is a variable it has never heard of and shows a <code>NameError</code>!",
+              ro: "<code>Rudolph</code> este text, deci are nevoie de ghilimele: <code>deer = \"Rudolph\"</code>. Fără ghilimele, Python crede că Rudolph este o variabilă pe care n-a mai auzit-o și afișează o <code>NameError</code>!"
+            }
+          }
+        ]
+      },
+
+      /* --------------------------------------------------------------------------
+         CHAPTER 2: if / elif / else
+         -------------------------------------------------------------------------- */
+      {
+        id: 2,
+        icon: "⚖️",
+        shortTitle: { en: "if / elif / else", ro: "if / elif / else" },
+        title: {
+          en: "Chapter 2: if / elif / else (The Naughty or Nice Sorter)",
+          ro: "Capitolul 2: if / elif / else (Sortatorul Cuminte sau Poznaș)"
+        },
+        lesson: {
+          story: {
+            en: "Santa's Magic Sorter checks how many good deeds a kid did this year and decides which gift they get. In Python, we make decisions using <b><code>if</code></b> (if something is true), <b><code>elif</code></b> (else if — another check), and <b><code>else</code></b> (for everything else)!",
+            ro: "Sortatorul Magic al lui Moș Crăciun verifică câte fapte bune a făcut un copil anul acesta și decide ce cadou primește. În Python, luăm decizii folosind <b><code>if</code></b> (dacă ceva este adevărat), <b><code>elif</code></b> (altfel dacă — o altă verificare) și <b><code>else</code></b> (în orice alt caz)!"
+          },
+          bullets: {
+            en: [
+              "<code>&gt;</code> means 'greater than' and <code>&lt;</code> means 'less than'.",
+              "<code>==</code> (two equals signs!) checks if two things are equal.",
+              "Don't forget the colon <code>:</code> at the end of <code>if</code>, <code>elif</code>, and <code>else</code>!"
+            ],
+            ro: [
+              "<code>&gt;</code> înseamnă 'mai mare decât', iar <code>&lt;</code> înseamnă 'mai mic decât'.",
+              "<code>==</code> (două semne egal!) verifică dacă două valori sunt egale.",
+              "Nu uita cele două puncte <code>:</code> la finalul lui <code>if</code>, <code>elif</code> și <code>else</code>!"
+            ]
+          },
+          code: `good_deeds = 8\nif good_deeds >= 10:\n    print("Super Lego Set!")\nelif good_deeds >= 5:\n    print("Teddy Bear!")\nelse:\n    print("Candy Cane")`,
+          output: { en: "Teddy Bear!", ro: "Teddy Bear!" },
+          tip: {
+            en: "One <code>=</code> <b>puts</b> a value into a box (<code>x = 5</code>). Two <code>==</code> <b>asks a question</b> (<code>x == 5</code> means 'is x equal to 5?'). Mixing them up is the #1 beginner bug!",
+            ro: "Un singur <code>=</code> <b>pune</b> o valoare într-o cutie (<code>x = 5</code>). Două <code>==</code> <b>pun o întrebare</b> (<code>x == 5</code> înseamnă 'este x egal cu 5?'). Să le încurci este greșeala numărul 1 a începătorilor!"
+          },
+          recap: {
+            en: "if, elif and else let your program make decisions, and == checks if two things are equal.",
+            ro: "if, elif și else lasă programul să ia decizii, iar == verifică dacă două lucruri sunt egale."
+          }
+        },
+        questions: [
+          {
+            type: "kahoot",
+            context: {
+              en: "The North Pole thermometer checks the snow temperature outside. What will this program print when <code>temp = -5</code>?",
+              ro: "Termometrul de la Polul Nord verifică temperatura zăpezii de afară. Ce va afișa acest program când <code>temp = -5</code>?"
+            },
+            code: `temp = -5\nif temp > 0:\n    print("Snow is melting!")\nelse:\n    print("Perfect for sledding!")`,
+            options: [
+              { en: "Snow is melting!", ro: "Snow is melting!" },
+              { en: "Perfect for sledding!", ro: "Perfect for sledding!" },
+              { en: "-5", ro: "-5" },
+              { en: "Nothing prints", ro: "Nu se afișează nimic" }
+            ],
+            correctIndex: 1,
+            hint: {
+              en: "Is <code>-5</code> greater than <code>0</code>? No! Negative numbers are smaller than 0, so Python skips <code>if</code> and goes to <code>else</code>.",
+              ro: "Este <code>-5</code> mai mare decât <code>0</code>? Nu! Numerele negative sunt mai mici decât 0, deci Python sare peste <code>if</code> și merge la <code>else</code>."
+            },
+            explanation: {
+              en: "Because <code>-5 > 0</code> is False, Python jumps straight to the <code>else:</code> branch and prints <code>Perfect for sledding!</code>",
+              ro: "Deoarece <code>-5 > 0</code> este Fals, Python sare direct la ramura <code>else:</code> și afișează <code>Perfect for sledding!</code>"
+            }
+          },
+          {
+            type: "blank",
+            context: {
+              en: "Complete the password gate for Santa's Secret Cookie Vault! Use <code>if</code> and <code>else</code> in the right places.",
+              ro: "Completează poarta cu parolă pentru Seiful Secret de Fursecuri al Moșului! Folosește <code>if</code> și <code>else</code> la locurile potrivite."
+            },
+            codeLines: [
+              `secret = "HOHOHO"`,
+              `___BLANK_0___ secret == "HOHOHO":`,
+              `    print("Vault Open!")`,
+              `___BLANK_1___:`,
+              `    print("Try again, Grinch!")`
+            ],
+            answers: ["if", "else"],
+            wordBank: ["if", "else", "while", "print"],
+            hint: {
+              en: "First we check <b>if</b> the secret matches, and after that we handle <b>else</b> (when it doesn't match).",
+              ro: "Mai întâi verificăm <b>if</b> (dacă) parola se potrivește, iar apoi tratăm cazul <b>else</b> (altfel)."
+            },
+            explanation: {
+              en: "<code>if</code> checks the condition first, and <code>else:</code> runs whenever the <code>if</code> condition is False.",
+              ro: "<code>if</code> verifică prima dată condiția, iar <code>else:</code> rulează ori de câte ori condiția din <code>if</code> este Falsă."
+            }
+          },
+          {
+            type: "bug",
+            context: {
+              en: "The Sorter should give a Teddy Bear when a kid did exactly 5 good deeds, but Python complains. Which line is broken?",
+              ro: "Sortatorul ar trebui să ofere un Teddy Bear când un copil a făcut exact 5 fapte bune, dar Python se plânge. Care linie este stricată?"
+            },
+            codeLines: [
+              `good_deeds = 5`,
+              `if good_deeds = 5:`,
+              `    print("Teddy Bear!")`,
+              `else:`,
+              `    print("Candy Cane")`
+            ],
+            bugIndex: 1,
+            hint: {
+              en: "Remember the Elf Tip: one <code>=</code> puts a value in a box, but to <i>ask</i> 'are these equal?' you need something longer!",
+              ro: "Ține minte Sfatul Spiridușului: un singur <code>=</code> pune o valoare într-o cutie, dar ca să <i>întrebi</i> 'sunt egale?' ai nevoie de ceva mai lung!"
+            },
+            explanation: {
+              en: "An <code>if</code> asks a question, so it needs two equals signs: <code>if good_deeds == 5:</code>. A single <code>=</code> is only for saving values into variables.",
+              ro: "Un <code>if</code> pune o întrebare, deci are nevoie de două semne egal: <code>if good_deeds == 5:</code>. Un singur <code>=</code> se folosește doar ca să salvezi valori în variabile."
+            }
+          }
+        ]
+      },
+
+      /* --------------------------------------------------------------------------
+         CHAPTER 3: while Loops
+         -------------------------------------------------------------------------- */
+      {
+        id: 3,
+        icon: "🔁",
+        shortTitle: { en: "while Loops", ro: "Bucle while" },
+        title: {
+          en: "Chapter 3: while Loops (Loading Santa's Sleigh)",
+          ro: "Capitolul 3: Bucle while (Încărcarea Saniei lui Moș Crăciun)"
+        },
+        lesson: {
+          story: {
+            en: "Imagine loading gifts onto Santa's sleigh <b>while</b> there is still empty space! A <b><code>while</code> loop</b> repeats the indented code over and over <i>as long as</i> a condition stays True.",
+            ro: "Imaginează-ți că încarci cadouri în sania lui Moș Crăciun <b>cât timp</b> (<code>while</code>) mai este loc liber! O <b>buclă <code>while</code></b> repetă codul indentat iar și iar <i>atâta timp cât</i> o condiție rămâne Adevărată."
+          },
+          bullets: {
+            en: [
+              "Always change the counter variable inside the loop (like <code>gifts = gifts + 1</code>), or the loop will run forever!",
+              "When the condition becomes False, the loop stops and moves on."
+            ],
+            ro: [
+              "Modifică mereu variabila contor în interiorul buclei (ca <code>cadouri = cadouri + 1</code>), altfel bucla va rula la infinit!",
+              "Când condiția devine Falsă, bucla se oprește și programul merge mai departe."
+            ]
+          },
+          code: `gifts = 1\nwhile gifts <= 3:\n    print("Loaded gift", gifts)\n    gifts = gifts + 1\nprint("Sleigh is ready!")`,
+          output: {
+            en: "Loaded gift 1\nLoaded gift 2\nLoaded gift 3\nSleigh is ready!",
+            ro: "Loaded gift 1\nLoaded gift 2\nLoaded gift 3\nSleigh is ready!"
+          },
+          tip: {
+            en: "A loop that never stops is called an <b>infinite loop</b>. It happens when the counter never changes (or changes the wrong way). Always ask: 'Will my condition ever become False?'",
+            ro: "O buclă care nu se oprește niciodată se numește <b>buclă infinită</b>. Apare când contorul nu se schimbă (sau se schimbă în direcția greșită). Întreabă-te mereu: 'Va deveni condiția vreodată Falsă?'"
+          },
+          recap: {
+            en: "A while loop repeats as long as its condition is True, so always change the counter or it never stops!",
+            ro: "O buclă while se repetă cât timp condiția este Adevărată, deci modifică mereu contorul, altfel nu se oprește niciodată!"
+          }
+        },
+        questions: [
+          {
+            type: "kahoot",
+            context: {
+              en: "Rudolph is counting down before takeoff! How many numbers will this <code>while</code> loop print?",
+              ro: "Rudolph face numărătoarea inversă înainte de decolare! Câte numere va afișa această buclă <code>while</code>?"
+            },
+            code: `count = 3\nwhile count > 0:\n    print(count)\n    count = count - 1`,
+            options: [
+              { en: "3 numbers (3, 2, 1)", ro: "3 numere (3, 2, 1)" },
+              { en: "4 numbers (3, 2, 1, 0)", ro: "4 numere (3, 2, 1, 0)" },
+              { en: "It never stops!", ro: "Nu se oprește niciodată!" },
+              { en: "2 numbers (3, 2)", ro: "2 numere (3, 2)" }
+            ],
+            correctIndex: 0,
+            hint: {
+              en: "Watch <code>count > 0</code>: when <code>count</code> reaches <code>0</code>, is <code>0 > 0</code> True or False?",
+              ro: "Urmărește <code>count > 0</code>: când <code>count</code> ajunge la <code>0</code>, este <code>0 > 0</code> Adevărat sau Fals?"
+            },
+            explanation: {
+              en: "It prints <code>3</code>, then <code>2</code>, then <code>1</code>. When <code>count</code> becomes <code>0</code>, <code>0 > 0</code> is False, so the loop stops! That's 3 numbers total.",
+              ro: "Afișează <code>3</code>, apoi <code>2</code>, apoi <code>1</code>. Când <code>count</code> devine <code>0</code>, <code>0 > 0</code> este Fals, deci bucla se oprește! În total sunt 3 numere."
+            }
+          },
+          {
+            type: "blank",
+            context: {
+              en: "Elf Jingle wants to bake 4 gingerbread cookies using a <code>while</code> loop. Fill in the missing loop keyword and the number <code>1</code> so <code>cookies</code> goes up by 1 each round!",
+              ro: "Spiridușul Jingle vrea să coacă 4 turte dulci folosind o buclă <code>while</code>. Completează cuvântul-cheie al buclei și numărul <code>1</code> ca <code>cookies</code> să crească cu 1 la fiecare rundă!"
+            },
+            codeLines: [
+              `cookies = 0`,
+              `___BLANK_0___ cookies < 4:`,
+              `    cookies = cookies + ___BLANK_1___`,
+              `print("All 4 cookies baked!")`
+            ],
+            answers: ["while", "1"],
+            wordBank: ["while", "1", "if", "0"],
+            hint: {
+              en: "To repeat as long as <code>cookies < 4</code>, use <b>while</b>, and add <b>1</b> cookie each time!",
+              ro: "Ca să repeți cât timp <code>cookies < 4</code>, folosește <b>while</b> și adaugă câte <b>1</b> turtă dulce de fiecare dată!"
+            },
+            explanation: {
+              en: "<code>while cookies < 4:</code> repeats while <code>cookies</code> is 0, 1, 2, and 3. Adding <code>1</code> each time ensures it reaches 4 and finishes!",
+              ro: "<code>while cookies < 4:</code> se repetă cât timp <code>cookies</code> este 0, 1, 2 și 3. Adăugând <code>1</code> de fiecare dată ajunge la 4 și se oprește!"
+            }
+          },
+          {
+            type: "bug",
+            context: {
+              en: "Santa wants to load 3 gifts, but the sleigh machine never stops! Find the line that causes the infinite loop.",
+              ro: "Moșul vrea să încarce 3 cadouri, dar mașinăria saniei nu se mai oprește! Găsește linia care provoacă bucla infinită."
+            },
+            codeLines: [
+              `gifts = 0`,
+              `while gifts < 3:`,
+              `    print("Loading gift")`,
+              `    gifts = gifts - 1`,
+              `print("Done!")`
+            ],
+            bugIndex: 3,
+            hint: {
+              en: "We want <code>gifts</code> to climb toward 3. Which way is it moving right now?",
+              ro: "Vrem ca <code>gifts</code> să urce spre 3. În ce direcție se mișcă acum?"
+            },
+            explanation: {
+              en: "<code>gifts - 1</code> makes the number go <b>down</b> (-1, -2, -3...), so <code>gifts < 3</code> is always True and the loop never ends. It should be <code>gifts = gifts + 1</code>!",
+              ro: "<code>gifts - 1</code> face numărul să <b>scadă</b> (-1, -2, -3...), deci <code>gifts < 3</code> este mereu Adevărat și bucla nu se termină. Trebuie să fie <code>gifts = gifts + 1</code>!"
+            }
+          }
+        ]
+      },
+
+      /* --------------------------------------------------------------------------
+         CHAPTER 4: for Loops
+         -------------------------------------------------------------------------- */
+      {
+        id: 4,
+        icon: "🚂",
+        shortTitle: { en: "for Loops", ro: "Bucle for" },
+        title: {
+          en: "Chapter 4: for Loops (Checking the Toy Train)",
+          ro: "Capitolul 4: Bucle for (Verificarea Trenulețului de Jucărie)"
+        },
+        lesson: {
+          story: {
+            en: "When you know <i>exactly</i> how many times you want to repeat something, a <b><code>for</code> loop</b> is super neat! Using <b><code>range(4)</code></b> makes Python repeat an action 4 times (counting 0, 1, 2, 3).",
+            ro: "Când știi <i>exact</i> de câte ori vrei să repeți ceva, o <b>buclă <code>for</code></b> este super practică! Folosind <b><code>range(4)</code></b>, Python repetă o acțiune de 4 ori (numărând 0, 1, 2, 3)."
+          },
+          bullets: {
+            en: [
+              "<code>for i in range(3):</code> repeats the indented code 3 times.",
+              "You can also loop through every letter in a word: <code>for letter in \"SANTA\":</code>"
+            ],
+            ro: [
+              "<code>for i in range(3):</code> repetă codul indentat de 3 ori.",
+              "Poți parcurge și fiecare literă dintr-un cuvânt: <code>for litera in \"SANTA\":</code>"
+            ]
+          },
+          code: `for step in range(3):\n    print("Ho!")\n# Prints Ho! 3 times`,
+          output: { en: "Ho!\nHo!\nHo!", ro: "Ho!\nHo!\nHo!" },
+          tip: {
+            en: "<code>range(5)</code> gives <b>0, 1, 2, 3, 4</b> — it stops <i>just before</i> 5! There are still 5 numbers, so the loop runs 5 times.",
+            ro: "<code>range(5)</code> oferă <b>0, 1, 2, 3, 4</b> — se oprește <i>chiar înainte</i> de 5! Sunt tot 5 numere, deci bucla rulează de 5 ori."
+          },
+          recap: {
+            en: "for + range(n) repeats exactly n times, counting from 0.",
+            ro: "for + range(n) repetă de exact n ori, numărând de la 0."
+          }
+        },
+        questions: [
+          {
+            type: "kahoot",
+            context: {
+              en: "Santa's bell rings inside a <code>for</code> loop. What does this code output?",
+              ro: "Clopoțelul lui Moș Crăciun sună într-o buclă <code>for</code>. Ce afișează acest cod?"
+            },
+            code: `for num in range(3):\n    print(num)`,
+            options: [
+              { en: "0, 1, 2", ro: "0, 1, 2" },
+              { en: "1, 2, 3", ro: "1, 2, 3" },
+              { en: "0, 1, 2, 3", ro: "0, 1, 2, 3" },
+              { en: "3, 3, 3", ro: "3, 3, 3" }
+            ],
+            correctIndex: 0,
+            hint: {
+              en: "Remember Python's golden rule: <code>range(3)</code> gives 3 numbers, starting from <b>0</b> and stopping just before 3!",
+              ro: "Ține minte regula de aur a lui Python: <code>range(3)</code> oferă 3 numere, începând de la <b>0</b> și oprindu-se chiar înainte de 3!"
+            },
+            explanation: {
+              en: "<code>range(3)</code> produces <code>0</code>, <code>1</code>, and <code>2</code> (three numbers total, starting at zero!).",
+              ro: "<code>range(3)</code> produce <code>0</code>, <code>1</code> și <code>2</code> (trei numere în total, începând de la zero!)."
+            }
+          },
+          {
+            type: "blank",
+            context: {
+              en: "Help Elf Bella wrap 5 presents! Complete the <code>for</code> loop using <code>for</code> and <code>range</code>.",
+              ro: "Ajut-o pe Spiridușa Bella să împacheteze 5 cadouri! Completează bucla <code>for</code> folosind <code>for</code> și <code>range</code>."
+            },
+            codeLines: [
+              `___BLANK_0___ gift in ___BLANK_1___(5):`,
+              `    print("Wrapping gift!")`
+            ],
+            answers: ["for", "range"],
+            wordBank: ["for", "range", "while", "list"],
+            hint: {
+              en: "A counting loop starts with <b>for</b> and uses <b>range(5)</b> to repeat 5 times.",
+              ro: "O buclă de numărare începe cu <b>for</b> și folosește <b>range(5)</b> ca să se repete de 5 ori."
+            },
+            explanation: {
+              en: "<code>for gift in range(5):</code> runs 5 times, printing <code>Wrapping gift!</code> for each present.",
+              ro: "<code>for gift in range(5):</code> rulează de 5 ori, afișând <code>Wrapping gift!</code> pentru fiecare cadou."
+            }
+          },
+          {
+            type: "bug",
+            context: {
+              en: "The toy train inspector wants to check 3 train cars, but Python shows a <code>SyntaxError</code>. Which line is broken?",
+              ro: "Inspectorul trenulețului vrea să verifice 3 vagoane, dar Python afișează o <code>SyntaxError</code>. Care linie este stricată?"
+            },
+            codeLines: [
+              `print("Starting the toy train!")`,
+              `for car in range(3)`,
+              `    print("Checking car...")`
+            ],
+            bugIndex: 1,
+            hint: {
+              en: "Look at the very end of the <code>for</code> line. What small symbol is missing there?",
+              ro: "Privește chiar la finalul liniei cu <code>for</code>. Ce mic simbol lipsește acolo?"
+            },
+            explanation: {
+              en: "Every <code>for</code> line must end with a colon: <code>for car in range(3):</code>. The colon tells Python 'the indented lines below belong to this loop'.",
+              ro: "Fiecare linie cu <code>for</code> trebuie să se termine cu două puncte: <code>for car in range(3):</code>. Cele două puncte spun lui Python 'liniile indentate de mai jos aparțin acestei bucle'."
+            }
+          }
+        ]
+      },
+
+      /* --------------------------------------------------------------------------
+         CHAPTER 5: Lists
+         -------------------------------------------------------------------------- */
+      {
+        id: 5,
+        icon: "📋",
+        shortTitle: { en: "Lists", ro: "Liste" },
+        title: {
+          en: "Chapter 5: Lists (Rudolph's Reindeer Team & Gift Bag)",
+          ro: "Capitolul 5: Liste (Echipa de Reni & Sacul cu Cadouri)"
+        },
+        lesson: {
+          story: {
+            en: "Instead of making 9 separate variables for Santa's reindeer, Python lets us keep them all in one ordered <b>List</b> using square brackets <code>[ ]</code>! Think of a list like a train where the first wagon is seat <b>0</b>.",
+            ro: "În loc să facem 9 variabile separate pentru renii Moșului, Python ne lasă să îi ținem pe toți într-o singură <b>Listă</b> ordonată folosind paranteze pătrate <code>[ ]</code>! Gândește-te la o listă ca la un tren în care primul vagon este locul <b>0</b>."
+          },
+          bullets: {
+            en: [
+              "<b>Indexing starts at 0!</b> In <code>reindeer = [\"Dasher\", \"Dancer\", \"Rudolph\"]</code>, <code>reindeer[0]</code> is <code>\"Dasher\"</code>.",
+              "<code>bag.append(\"Train\")</code> adds a new item to the end of the list.",
+              "<code>len(bag)</code> tells you how many items are in the list."
+            ],
+            ro: [
+              "<b>Numărarea începe de la 0!</b> În <code>reni = [\"Dasher\", \"Dancer\", \"Rudolph\"]</code>, <code>reni[0]</code> este <code>\"Dasher\"</code>.",
+              "<code>sac.append(\"Trenulet\")</code> adaugă un element nou la finalul listei.",
+              "<code>len(sac)</code> îți spune câte elemente sunt în listă."
+            ]
+          },
+          code: `bag = ["Doll", "Robot"]\nbag.append("Bike")\nprint(bag[0])      # Prints "Doll"\nprint(len(bag))    # Prints 3`,
+          output: { en: "Doll\n3", ro: "Doll\n3" },
+          tip: {
+            en: "A list with 3 items has positions <b>0, 1, 2</b>. Asking for position <code>[3]</code> gives an <code>IndexError</code> because that wagon doesn't exist!",
+            ro: "O listă cu 3 elemente are pozițiile <b>0, 1, 2</b>. Dacă ceri poziția <code>[3]</code> primești o <code>IndexError</code>, pentru că acel vagon nu există!"
+          },
+          recap: {
+            en: "Lists keep many items in one place, counting starts at 0, append adds and len counts.",
+            ro: "Listele păstrează multe elemente într-un loc, numărarea începe de la 0, append adaugă, iar len numără."
+          }
+        },
+        questions: [
+          {
+            type: "kahoot",
+            context: {
+              en: "Look at Santa's snack list below. Which snack is at index <code>[1]</code>?",
+              ro: "Privește lista de gustări a lui Moș Crăciun de mai jos. Ce gustare se află la poziția <code>[1]</code>?"
+            },
+            code: `snacks = ["Carrot", "Cookie", "Milk"]\nprint(snacks[1])`,
+            options: [
+              { en: "Carrot", ro: "Carrot" },
+              { en: "Cookie", ro: "Cookie" },
+              { en: "Milk", ro: "Milk" },
+              { en: "3", ro: "3" }
+            ],
+            correctIndex: 1,
+            hint: {
+              en: "Careful! Position <code>[0]</code> is <code>\"Carrot\"</code>. So what comes right after position 0 at <code>[1]</code>?",
+              ro: "Atenție! Poziția <code>[0]</code> este <code>\"Carrot\"</code>. Deci ce urmează imediat după poziția 0 la <code>[1]</code>?"
+            },
+            explanation: {
+              en: "Python counts list positions starting at 0: <code>[0]</code> is <code>\"Carrot\"</code>, <code>[1]</code> is <code>\"Cookie\"</code>, and <code>[2]</code> is <code>\"Milk\"</code>!",
+              ro: "Python numără pozițiile din listă începând de la 0: <code>[0]</code> este <code>\"Carrot\"</code>, <code>[1]</code> este <code>\"Cookie\"</code>, iar <code>[2]</code> este <code>\"Milk\"</code>!"
+            }
+          },
+          {
+            type: "blank",
+            context: {
+              en: "Add <code>\"Puzzle\"</code> to the end of <code>toys</code> using <code>.append()</code>, then check how many toys are in the list with <code>len()</code>!",
+              ro: "Adaugă <code>\"Puzzle\"</code> la finalul listei <code>toys</code> folosind <code>.append()</code>, apoi verifică câte jucării sunt în listă cu <code>len()</code>!"
+            },
+            codeLines: [
+              `toys = ["Ball", "Teddy"]`,
+              `toys.___BLANK_0___("Puzzle")`,
+              `print(___BLANK_1___(toys))`
+            ],
+            answers: ["append", "len"],
+            wordBank: ["append", "len", "add", "count"],
+            hint: {
+              en: "To add to a list, Python uses <b>append</b>. To get the length (number of items), Python uses <b>len</b>!",
+              ro: "Ca să adaugi într-o listă, Python folosește <b>append</b>. Ca să afli lungimea (numărul de elemente), Python folosește <b>len</b>!"
+            },
+            explanation: {
+              en: "<code>toys.append(\"Puzzle\")</code> adds the 3rd toy, and <code>len(toys)</code> returns <code>3</code>!",
+              ro: "<code>toys.append(\"Puzzle\")</code> adaugă a 3-a jucărie, iar <code>len(toys)</code> returnează <code>3</code>!"
+            }
+          },
+          {
+            type: "bug",
+            context: {
+              en: "Elf Bella wants to call the first reindeer (Dasher) and the last reindeer (Rudolph), but one line crashes with an <code>IndexError</code>!",
+              ro: "Spiridușa Bella vrea să cheme primul ren (Dasher) și ultimul ren (Rudolph), dar o linie se blochează cu o <code>IndexError</code>!"
+            },
+            codeLines: [
+              `reindeer = ["Dasher", "Dancer", "Rudolph"]`,
+              `print(reindeer[0])   # I want Dasher`,
+              `print(reindeer[3])   # I want Rudolph`
+            ],
+            bugIndex: 2,
+            hint: {
+              en: "Count the wagons starting at 0: Dasher is 0, Dancer is 1... what number is Rudolph?",
+              ro: "Numără vagoanele începând de la 0: Dasher este 0, Dancer este 1... ce număr are Rudolph?"
+            },
+            explanation: {
+              en: "The list has 3 reindeer at positions <code>0</code>, <code>1</code> and <code>2</code>. Rudolph is <code>reindeer[2]</code>. Position <code>3</code> doesn't exist!",
+              ro: "Lista are 3 reni la pozițiile <code>0</code>, <code>1</code> și <code>2</code>. Rudolph este <code>reindeer[2]</code>. Poziția <code>3</code> nu există!"
+            }
+          }
+        ]
+      },
+
+      /* --------------------------------------------------------------------------
+         CHAPTER 6: Functions (def)
+         -------------------------------------------------------------------------- */
+      {
+        id: 6,
+        icon: "🪄",
+        shortTitle: { en: "Functions (def)", ro: "Funcții (def)" },
+        title: {
+          en: "Chapter 6: Functions with def (Elf Magic Machines)",
+          ro: "Capitolul 6: Funcții cu def (Mașinăriile Magice ale Spiridușilor)"
+        },
+        lesson: {
+          story: {
+            en: "In the toy factory, elves build <b>Magic Toy Machines</b> so they don't have to build every toy by hand! In Python, a <b>function</b> is a reusable mini-program created with <b><code>def</code></b>. You can pass ingredients into its parentheses and get a result back with <b><code>return</code></b>.",
+            ro: "În fabrica de jucării, spiridușii construiesc <b>Mașinării Magice</b> ca să nu facă fiecare jucărie de mână! În Python, o <b>funcție</b> este un mini-program reutilizabil creat cu <b><code>def</code></b>. Îi poți da ingrediente în paranteze și poți primi un rezultat înapoi cu <b><code>return</code></b>."
+          },
+          bullets: {
+            en: [
+              "<code>def make_gift(toy):</code> defines (creates) the function.",
+              "<code>return</code> sends the finished answer back to whoever called the function.",
+              "A function only runs when you <b>call</b> it by name, like <code>make_gift(\"Drum\")</code>!"
+            ],
+            ro: [
+              "<code>def make_gift(toy):</code> definește (creează) funcția.",
+              "<code>return</code> trimite răspunsul final înapoi către cel care a apelat funcția.",
+              "O funcție rulează doar când o <b>apelezi</b> pe nume, ca <code>make_gift(\"Toba\")</code>!"
+            ]
+          },
+          code: `def double_stars(stars):\n    return stars * 2\n\nprint(double_stars(4))  # Prints 8`,
+          output: { en: "8", ro: "8" },
+          tip: {
+            en: "Without <code>return</code>, a function does its work but hands back nothing — Python shows <code>None</code>. If your answer is <code>None</code>, check for a missing <code>return</code>!",
+            ro: "Fără <code>return</code>, o funcție își face treaba, dar nu trimite nimic înapoi — Python afișează <code>None</code>. Dacă răspunsul tău este <code>None</code>, verifică dacă nu lipsește <code>return</code>!"
+          },
+          recap: {
+            en: "def builds a reusable function, and return sends the answer back.",
+            ro: "def construiește o funcție reutilizabilă, iar return trimite răspunsul înapoi."
+          }
+        },
+        questions: [
+          {
+            type: "kahoot",
+            context: {
+              en: "Elf Sparky built a function that adds 10 bonus points to a kid's Nice Score. What will this print?",
+              ro: "Spiridușul Sparky a construit o funcție care adaugă 10 puncte bonus la Scorul de Cuminție. Ce va afișa acest cod?"
+            },
+            code: `def add_bonus(points):\n    return points + 10\n\nresult = add_bonus(25)\nprint(result)`,
+            options: [
+              { en: "25", ro: "25" },
+              { en: "10", ro: "10" },
+              { en: "35", ro: "35" },
+              { en: "points + 10", ro: "points + 10" }
+            ],
+            correctIndex: 2,
+            hint: {
+              en: "We pass <code>25</code> into <code>points</code>. Inside the function, it calculates <code>25 + 10</code> and returns it!",
+              ro: "Trimitem <code>25</code> în parametrul <code>points</code>. În interiorul funcției se calculează <code>25 + 10</code> și se returnează rezultatul!"
+            },
+            explanation: {
+              en: "<code>add_bonus(25)</code> sets <code>points = 25</code>, adds <code>10</code>, and returns <code>35</code>!",
+              ro: "<code>add_bonus(25)</code> setează <code>points = 25</code>, adună <code>10</code> și returnează <code>35</code>!"
+            }
+          },
+          {
+            type: "blank",
+            context: {
+              en: "Create a greeting function called <code>cheer</code> that uses <code>def</code> and <code>return</code>!",
+              ro: "Creează o funcție de salut numită <code>cheer</code> care folosește <code>def</code> și <code>return</code>!"
+            },
+            codeLines: [
+              `___BLANK_0___ cheer(name):`,
+              `    ___BLANK_1___ "Ho Ho " + name`,
+              `print(cheer("Santa"))`
+            ],
+            answers: ["def", "return"],
+            wordBank: ["def", "return", "func", "give"],
+            hint: {
+              en: "In Python, we always use <b>def</b> to define a function and <b>return</b> to send back the answer.",
+              ro: "În Python, folosim mereu <b>def</b> pentru a defini o funcție și <b>return</b> pentru a trimite răspunsul înapoi."
+            },
+            explanation: {
+              en: "<code>def</code> defines the function <code>cheer</code>, and <code>return</code> hands back <code>\"Ho Ho Santa\"</code> to be printed!",
+              ro: "<code>def</code> definește funcția <code>cheer</code>, iar <code>return</code> trimite înapoi <code>\"Ho Ho Santa\"</code> ca să fie afișat!"
+            }
+          },
+          {
+            type: "bug",
+            context: {
+              en: "Elf Sparky expected <code>add_bonus(5)</code> to show <b>15</b>, but the screen shows <code>None</code>! Which line has the bug?",
+              ro: "Spiridușul Sparky se aștepta ca <code>add_bonus(5)</code> să afișeze <b>15</b>, dar pe ecran apare <code>None</code>! Care linie are greșeala?"
+            },
+            codeLines: [
+              `def add_bonus(points):`,
+              `    points + 10`,
+              `print(add_bonus(5))`
+            ],
+            bugIndex: 1,
+            hint: {
+              en: "The machine does the math, but how does the answer get back out of the machine?",
+              ro: "Mașinăria face calculul, dar cum iese răspunsul din mașinărie?"
+            },
+            explanation: {
+              en: "The line calculates <code>points + 10</code> but never hands it back. It should be <code>return points + 10</code>. Without <code>return</code>, Python gives back <code>None</code>.",
+              ro: "Linia calculează <code>points + 10</code>, dar nu trimite rezultatul înapoi. Ar trebui să fie <code>return points + 10</code>. Fără <code>return</code>, Python returnează <code>None</code>."
+            }
+          }
+        ]
+      },
+
+      /* --------------------------------------------------------------------------
+         CHAPTER 7: Mini Intro to OOP (Classes & Objects)
+         -------------------------------------------------------------------------- */
+      {
+        id: 7,
+        icon: "🧸",
+        shortTitle: { en: "Mini OOP (Classes)", ro: "Mini OOP (Clase)" },
+        title: {
+          en: "Chapter 7: Mini Intro to OOP (Toy Blueprints)",
+          ro: "Capitolul 7: Mini-Introducere în OOP (Schițele de Jucării)"
+        },
+        lesson: {
+          story: {
+            en: "In Object-Oriented Programming (OOP), a <b><code>class</code></b> is like a <b>Toy Blueprint</b> (a cookie cutter), and an <b>Object</b> is the real toy you build from that blueprint! The special <b><code>__init__</code></b> method sets up the toy's starting details (called attributes) using <code>self</code>.",
+            ro: "În Programarea Orientată pe Obiecte (OOP), o <b><code>class</code> (clasă)</b> este ca o <b>Schiță de Jucărie</b> (o formă de fursecuri), iar un <b>Obiect</b> este jucăria reală creată după acea schiță! Metoda specială <b><code>__init__</code></b> setează detaliile de început ale jucăriei folosind <code>self</code>."
+          },
+          bullets: {
+            en: [
+              "<code>class Toy:</code> creates a blueprint named <code>Toy</code>.",
+              "<code>my_toy = Toy(\"Robot\")</code> builds a real Toy object!",
+              "Use a dot <code>.</code> to check an object's attribute: <code>my_toy.name</code>"
+            ],
+            ro: [
+              "<code>class Toy:</code> creează o schiță numită <code>Toy</code>.",
+              "<code>my_toy = Toy(\"Robot\")</code> construiește un obiect Toy real!",
+              "Folosește punctul <code>.</code> ca să vezi o proprietate a obiectului: <code>my_toy.name</code>"
+            ]
+          },
+          code: `class Toy:\n    def __init__(self, name):\n        self.name = name\n\ngift = Toy("Train")\nprint(gift.name)  # Prints "Train"`,
+          output: { en: "Train", ro: "Train" },
+          tip: {
+            en: "Inside <code>__init__</code>, write <code>self.name = name</code>. The <code>self.</code> part is what saves the detail <i>inside the toy</i>. Without it, the detail disappears when the method ends!",
+            ro: "În interiorul lui <code>__init__</code>, scrie <code>self.name = name</code>. Partea <code>self.</code> este cea care salvează detaliul <i>în interiorul jucăriei</i>. Fără ea, detaliul dispare când metoda se termină!"
+          },
+          recap: {
+            en: "A class is a blueprint, an object is the real thing built from it, and self.name saves details inside the object.",
+            ro: "O clasă este o schiță, un obiect este lucrul real construit după ea, iar self.name salvează detalii în interiorul obiectului."
+          }
+        },
+        questions: [
+          {
+            type: "kahoot",
+            context: {
+              en: "We have a <code>Reindeer</code> blueprint! Look at what happens when we create <code>r1</code> and print <code>r1.nose</code>.",
+              ro: "Avem o schiță <code>Reindeer</code>! Privește ce se întâmplă când creăm obiectul <code>r1</code> și afișăm <code>r1.nose</code>."
+            },
+            code: `class Reindeer:\n    def __init__(self, name, nose):\n        self.name = name\n        self.nose = nose\n\nr1 = Reindeer("Rudolph", "Red")\nprint(r1.nose)`,
+            options: [
+              { en: "Rudolph", ro: "Rudolph" },
+              { en: "Red", ro: "Red" },
+              { en: "Reindeer", ro: "Reindeer" },
+              { en: "nose", ro: "nose" }
+            ],
+            correctIndex: 1,
+            hint: {
+              en: "When we made <code>r1</code>, <code>\"Rudolph\"</code> went into <code>name</code> and <code>\"Red\"</code> went into <code>nose</code>. Then we printed <code>r1.nose</code>!",
+              ro: "Când am creat <code>r1</code>, <code>\"Rudolph\"</code> a mers în <code>name</code>, iar <code>\"Red\"</code> a mers în <code>nose</code>. Apoi am afișat <code>r1.nose</code>!"
+            },
+            explanation: {
+              en: "<code>r1.nose</code> looks up the <code>nose</code> attribute of object <code>r1</code>, which is <code>\"Red\"</code>!",
+              ro: "<code>r1.nose</code> caută atributul <code>nose</code> al obiectului <code>r1</code>, care este <code>\"Red\"</code>!"
+            }
+          },
+          {
+            type: "blank",
+            context: {
+              en: "Complete the <code>Gift</code> blueprint using <code>class</code> and then access <code>box.color</code>!",
+              ro: "Completează schița <code>Gift</code> folosind <code>class</code> și apoi accesează <code>box.color</code>!"
+            },
+            codeLines: [
+              `___BLANK_0___ Gift:`,
+              `    def __init__(self, color):`,
+              `        self.color = color`,
+              `box = Gift("Gold")`,
+              `print(box.___BLANK_1___)`
+            ],
+            answers: ["class", "color"],
+            wordBank: ["class", "color", "def", "Gold"],
+            hint: {
+              en: "To create a blueprint in Python, write <b>class</b>. To print the gift's color attribute, write <code>box.<b>color</b></code>!",
+              ro: "Pentru a crea o schiță în Python, scrie <b>class</b>. Pentru a afișa atributul culorii cadoului, scrie <code>box.<b>color</b></code>!"
+            },
+            explanation: {
+              en: "<code>class Gift:</code> defines the blueprint, and <code>box.color</code> reads the <code>\"Gold\"</code> color saved inside <code>box</code>!",
+              ro: "<code>class Gift:</code> definește schița, iar <code>box.color</code> citește culoarea <code>\"Gold\"</code> salvată în interiorul lui <code>box</code>!"
+            }
+          },
+          {
+            type: "bug",
+            context: {
+              en: "Elf Trixie built a <code>Toy</code> blueprint, but <code>gift.name</code> says the toy has no name! Which line forgot something?",
+              ro: "Spiridușa Trixie a construit o schiță <code>Toy</code>, dar <code>gift.name</code> spune că jucăria nu are nume! Care linie a uitat ceva?"
+            },
+            codeLines: [
+              `class Toy:`,
+              `    def __init__(self, name):`,
+              `        name = name`,
+              `gift = Toy("Train")`,
+              `print(gift.name)`
+            ],
+            bugIndex: 2,
+            hint: {
+              en: "The name must be saved <i>inside the toy itself</i>. Which little word links a detail to the toy?",
+              ro: "Numele trebuie salvat <i>în interiorul jucăriei</i>. Care cuvințel leagă un detaliu de jucărie?"
+            },
+            explanation: {
+              en: "<code>name = name</code> only makes a temporary box that vanishes. To save it inside the toy, write <code>self.name = name</code>.",
+              ro: "<code>name = name</code> creează doar o cutie temporară care dispare. Ca să îl salvezi în jucărie, scrie <code>self.name = name</code>."
+            }
+          }
+        ]
+      },
+
+      /* --------------------------------------------------------------------------
+         CHAPTER 8: AI Safety & Smarts (Cyber-Elf Literacy)
+         -------------------------------------------------------------------------- */
+      {
+        id: 8,
+        icon: "🤖",
+        shortTitle: { en: "AI Safety & Smarts", ro: "Siguranță & Istețime AI" },
+        title: {
+          en: "Chapter 8: AI Safety & Smarts (North Pole Cyber-Elf Check)",
+          ro: "Capitolul 8: Siguranță și Istețime AI (Verificarea Cyber-Spiridușului)"
+        },
+        lesson: {
+          story: {
+            en: "Even at the North Pole, elves use <b>Artificial Intelligence (AI)</b> chatbots and tools! AI is a super-fast computer program trained on lots of text—it's NOT a real human, doesn't have real feelings, and sometimes invents silly mistakes (called <b>hallucinations</b>).",
+            ro: "Chiar și la Polul Nord, spiridușii folosesc instrumente de <b>Inteligență Artificială (AI)</b>! AI-ul este un program de calculator super rapid antrenat pe multe texte — NU este un om adevărat, nu are sentimente reale și uneori inventează greșeli (numite <b>halucinații</b>)."
+          },
+          bullets: {
+            en: [
+              "🔒 <b>Protect Private Info:</b> Never tell an AI chatbot your full name, home address, school name, or passwords!",
+              "🧐 <b>Double-Check Facts:</b> AI can sound super confident even when it's wrong. Always verify with a teacher, parent, or trusted book.",
+              "🚫 <b>Watch Out for Fake 'Free Gift' Bots:</b> Scammers use AI messages to trick kids into clicking weird links."
+            ],
+            ro: [
+              "🔒 <b>Protejează Datele Personale:</b> Nu îi spune niciodată unui chatbot AI numele complet, adresa de acasă, școala sau parolele!",
+              "🧐 <b>Verifică Informațiile:</b> AI-ul poate părea foarte sigur pe el chiar și când greșește. Verifică mereu cu un profesor, părinte sau o sursă sigură.",
+              "🚫 <b>Ferește-te de Mesaje False cu 'Cadouri Gratuite':</b> Escrocii folosesc mesaje AI ca să păcălească copiii să apese pe linkuri ciudate."
+            ]
+          },
+          code: `# Cyber-Elf Golden Rule:\nprivate_info = ["Home Address", "Password", "Phone Number"]\nshare_with_ai = False  # Always keep private info safe!`,
+          output: {
+            en: "(Nothing is printed! This program only stores the rule in variables.)",
+            ro: "(Nu se afișează nimic! Acest program doar păstrează regula în variabile.)"
+          },
+          tip: {
+            en: "Feeling rushed, excited, or scared by a message? <b>Pause!</b> Scammers want you to hurry. Show it to a grown-up before you click or reply.",
+            ro: "Te simți grăbit, încântat sau speriat de un mesaj? <b>Fă o pauză!</b> Escrocii vor să te grăbești. Arată-l unui adult înainte să apeși sau să răspunzi."
+          },
+          recap: {
+            en: "Protect private info, double-check what AI tells you, and always test AI answers yourself.",
+            ro: "Protejează datele personale, verifică ce îți spune AI-ul și testează mereu singur răspunsurile lui."
+          }
+        },
+        questions: [
+          {
+            type: "ai",
+            sender: { en: "🎅 'Official Santa Bot' (Unknown Pop-up Chat)", ro: "🎅 'Botul Oficial Moș Crăciun' (Chat Necunoscut)" },
+            message: {
+              en: "\"Ho Ho Ho! You won a FREE PlayStation 6! Just reply with your home street address, your full name, and your mom's phone number so Rudolph can deliver it tonight!\"",
+              ro: "\"Ho Ho Ho! Ai câștigat un PlayStation 6 GRATUIT! Răspunde doar cu adresa ta de acasă, numele tău complet și numărul de telefon al mamei tale ca să ți-l aducă Rudolph diseară!\""
+            },
+            correctTrust: false,
+            hint: {
+              en: "Think like a Cyber-Elf! Should you EVER share your home address or phone number with an unknown chat message offering free prizes?",
+              ro: "Gândește ca un Cyber-Spiriduș! Ar trebui vreodată să dai adresa de acasă sau numărul de telefon unui mesaj necunoscut care promite premii gratuite?"
+            },
+            explanation: {
+              en: "<b>Never trust this!</b> Real Santa doesn't ask for your address in a pop-up chat, and you must NEVER share private personal info (home address, phone numbers, passwords) online.",
+              ro: "<b>Nu avea niciodată încredere în așa ceva!</b> Moș Crăciun nu cere adresa într-un chat pop-up și nu trebuie NICIODATĂ să dai date personale (adresă, telefon, parole) pe internet."
+            }
+          },
+          {
+            type: "ai",
+            sender: { en: "🤖 StudyBuddy AI Chatbot", ro: "🤖 Chatbot-ul AI StudyBuddy" },
+            message: {
+              en: "\"Fun Fact: Reindeer are the only mammals in the world that can fly at 500 km/h using jet engines in their hooves!\"",
+              ro: "\"Curiozitate: Renii sunt singurele mamifere din lume care pot zbura cu 500 km/h folosind motoare cu reacție în copite!\""
+            },
+            correctTrust: false,
+            hint: {
+              en: "AI chatbots love sounding confident even when making things up! Do real reindeer in nature have jet engines in their hooves?",
+              ro: "Chatboților AI le place să pară siguri pe ei chiar și când inventează! Au renii reali din natură motoare cu reacție în copite?"
+            },
+            explanation: {
+              en: "<b>Don't trust it as a real science fact!</b> AI can 'hallucinate' (make up silly or false facts). Always double-check surprising facts with a teacher, parent, or encyclopedia!",
+              ro: "<b>Nu îl crede ca pe un fapt științific real!</b> AI-ul poate avea 'halucinații' (inventează lucruri false). Verifică mereu informațiile surprinzătoare cu un profesor, un părinte sau o enciclopedie!"
+            }
+          },
+          {
+            type: "ai",
+            sender: { en: "🧑‍🏫 Using AI Safely for Python Practice", ro: "🧑‍🏫 Folosirea AI în Siguranță pentru Python" },
+            message: {
+              en: "You ask a kid-safe AI helper: 'Can you give me 3 practice ideas for Python for-loops?' without sharing your name, school, or any personal details—and you test the code yourself to check if it works.",
+              ro: "Întrebi un asistent AI sigur pentru copii: 'Îmi poți da 3 idei de exerciții cu bucle for în Python?' fără să îți dai numele, școala sau alte date personale — și testezi singur codul ca să vezi dacă merge."
+            },
+            correctTrust: true,
+            hint: {
+              en: "Did the student protect all personal info? Yes! Did they test and verify the AI's answer themselves? Yes!",
+              ro: "A protejat elevul toate datele personale? Da! A testat și verificat singur răspunsul AI-ului? Da!"
+            },
+            explanation: {
+              en: "<b>Yes, this is smart & safe AI use!</b> You didn't share private info, used AI as a creative helper (not to cheat), and verified the result yourself.",
+              ro: "<b>Da, aceasta este o folosire isteață și sigură a AI-ului!</b> Nu ai dat informații private, ai folosit AI-ul ca ajutor creativ și ai verificat singur rezultatul."
+            }
+          }
+        ]
+      }
+    ];
+
+    /* ============================================================================
+       3. APPLICATION STATE (+ saved progress)
+       ============================================================================ */
+    const STORE_KEY = "npca_progress_v2";
+
+    const state = {
+      lang: "en",
+      studentName: "",
+      soundOn: true,
+      screen: "welcome",        // 'welcome' | 'lesson' | 'question' | 'chapterDone' | 'certificate'
+      currentChapterIdx: 0,
+      currentQuestionIdx: 0,
+      attemptCount: 0,          // 0 = fresh, 1 = wrong once (hint shown), 2 = revealed
+      questionResolved: false,
+      lastWasCorrect: false,
+      selectedOptionIdx: null,  // Kahoot option / AI choice / bug line
+      blankInputs: [],
+      score: 0,
+      confirmReset: false,
+      focusFeedback: false,
+      chapterStats: CHAPTERS.map(ch => ({
+        completed: false,
+        firstTryRight: 0,
+        totalQ: ch.questions.length,
+        answeredMap: {}
+      }))
+    };
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify({
+          lang: state.lang,
+          studentName: state.studentName,
+          soundOn: state.soundOn,
+          score: state.score,
+          chapterStats: state.chapterStats
+        }));
+      } catch (e) { /* storage may be blocked - the game still works */ }
+    }
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (!raw) return;
+        const d = JSON.parse(raw);
+        if (d.lang === "en" || d.lang === "ro") state.lang = d.lang;
+        if (typeof d.studentName === "string") state.studentName = d.studentName.slice(0, 40);
+        if (typeof d.soundOn === "boolean") state.soundOn = d.soundOn;
+        if (Number.isFinite(d.score)) state.score = d.score;
+        if (Array.isArray(d.chapterStats) && d.chapterStats.length === CHAPTERS.length) {
+          d.chapterStats.forEach((s, i) => {
+            const base = state.chapterStats[i];
+            base.completed = !!s.completed;
+            base.firstTryRight = Number(s.firstTryRight) || 0;
+            base.answeredMap = (s.answeredMap && typeof s.answeredMap === "object") ? s.answeredMap : {};
+          });
+        }
+      } catch (e) { /* ignore corrupted data */ }
+    }
+
+    function hasProgress() {
+      return state.score > 0 || state.chapterStats.some(s => s.completed || Object.keys(s.answeredMap).length > 0);
+    }
+
+    /* ============================================================================
+       4. HELPER FUNCTIONS (HIGHLIGHTER, TRANSLATIONS, TOAST, SOUND, CONFETTI)
+       ============================================================================ */
+    function t(key, vars = {}) {
+      let str = (UI_TEXT[state.lang] && UI_TEXT[state.lang][key]) || UI_TEXT.en[key] || key;
+      Object.keys(vars).forEach(k => { str = str.split(`{${k}}`).join(vars[k]); });
+      return str;
+    }
+
+    function escapeHtml(raw) {
+      return String(raw)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    function escapeAttr(raw) {
+      return escapeHtml(raw).replace(/"/g, "&quot;");
+    }
+
+    function reducedMotion() {
+      return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    }
+
+    // Single-pass Python syntax highlighter (no double-wrapping of tokens)
+    function highlightPython(code) {
+      const re = /(#[^\n]*)|("(?:[^"\\\n]|\\.)*")|\b(def|if|elif|else|while|for|in|return|class|True|False)\b|\b(print|range|len|append|__init__)\b|\b([A-Z][A-Za-z0-9_]*)\b|\b(\d+)\b/g;
+      let out = "", last = 0, m;
+      while ((m = re.exec(code)) !== null) {
+        out += escapeHtml(code.slice(last, m.index));
+        const tok = escapeHtml(m[0]);
+        if (m[1]) out += `<span class="tok-com">${tok}</span>`;
+        else if (m[2]) out += `<span class="tok-str">${tok}</span>`;
+        else if (m[3]) out += `<span class="tok-kw">${tok}</span>`;
+        else if (m[4]) out += `<span class="tok-fn">${tok}</span>`;
+        else if (m[5]) out += `<span class="tok-cls">${tok}</span>`;
+        else out += `<span class="tok-num">${tok}</span>`;
+        last = re.lastIndex;
+      }
+      out += escapeHtml(code.slice(last));
+      return out;
+    }
+
+    function showToast(msg, icon = "🎄") {
+      const box = document.getElementById("toast-box");
+      document.getElementById("toast-msg").textContent = msg;
+      document.getElementById("toast-icon").textContent = icon;
+      box.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => box.classList.add("hidden"), 3000);
+    }
+
+    function announce(msg) {
+      const el = document.getElementById("sr-live");
+      if (el) el.textContent = msg;
+    }
+
+    /* ---- Sound effects (tiny WebAudio beeps, no files needed) ---- */
+    let audioCtx = null;
+    function playTone(freqs, dur = 0.12) {
+      if (!state.soundOn) return;
+      try {
+        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const now = audioCtx.currentTime;
+        freqs.forEach((f, i) => {
+          const o = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          o.type = "triangle";
+          o.frequency.value = f;
+          const start = now + i * dur;
+          g.gain.setValueAtTime(0.0001, start);
+          g.gain.exponentialRampToValueAtTime(0.18, start + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+          o.connect(g);
+          g.connect(audioCtx.destination);
+          o.start(start);
+          o.stop(start + dur + 0.02);
+        });
+      } catch (e) { /* audio not available */ }
+    }
+    const SFX = {
+      correct: () => playTone([523.25, 659.25, 783.99]),
+      wrong:   () => playTone([240, 200], 0.15),
+      done:    () => playTone([523.25, 659.25, 783.99, 1046.5], 0.14)
+    };
+
+    function toggleSound() {
+      state.soundOn = !state.soundOn;
+      if (state.soundOn) SFX.correct();
+      render();
+    }
+
+    /* ---- Confetti burst ---- */
+    const confetti = { parts: [], running: false };
+    function burstConfetti(count = 100) {
+      if (reducedMotion()) return;
+      const canvas = document.getElementById("confetti-canvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ["#ef4444", "#22c55e", "#facc15", "#ffffff", "#38bdf8", "#f472b6"];
+      for (let i = 0; i < count; i++) {
+        confetti.parts.push({
+          x: canvas.width / 2 + (Math.random() - 0.5) * 120,
+          y: canvas.height * 0.4,
+          vx: (Math.random() - 0.5) * 14,
+          vy: -Math.random() * 12 - 4,
+          size: Math.random() * 7 + 4,
+          rot: Math.random() * Math.PI,
+          vr: (Math.random() - 0.5) * 0.4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          life: 110 + Math.random() * 40
+        });
+      }
+      if (confetti.running) return;
+      confetti.running = true;
+      (function frame() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        confetti.parts = confetti.parts.filter(p => p.life > 0 && p.y < canvas.height + 20);
+        for (const p of confetti.parts) {
+          p.vy += 0.35;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vx *= 0.99;
+          p.rot += p.vr;
+          p.life -= 1;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
+          ctx.restore();
+        }
+        if (confetti.parts.length) {
+          requestAnimationFrame(frame);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          confetti.running = false;
+        }
+      })();
+    }
+
+    function setLanguage(lang) {
+      state.lang = lang;
+      render();
+    }
+
+    function setStudentName(val) {
+      state.studentName = val.slice(0, 40);
+    }
+
+    function goHome() {
+      state.screen = "welcome";
+      state.confirmReset = false;
+      render();
+    }
+
+    /* ============================================================================
+       5. NAVIGATION & GAMEPLAY LOGIC
+       ============================================================================ */
+    function startAdventure(startChapterIdx = 0) {
+      const nameInput = document.getElementById("student-name-input");
+      if (nameInput && nameInput.value.trim()) {
+        state.studentName = nameInput.value.trim().slice(0, 40);
+      } else if (!state.studentName) {
+        state.studentName = t("defaultElfName");
+      }
+      openChapter(startChapterIdx);
+    }
+
+    function continueAdventure() {
+      const nameInput = document.getElementById("student-name-input");
+      if (nameInput && nameInput.value.trim()) state.studentName = nameInput.value.trim().slice(0, 40);
+      const nextIdx = state.chapterStats.findIndex(s => !s.completed);
+      if (nextIdx === -1) {
+        state.screen = "certificate";
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        openChapter(nextIdx);
+      }
+    }
+
+    function resetProgress() {
+      if (!state.confirmReset) {
+        state.confirmReset = true;
+        render();
+        clearTimeout(window._resetTimer);
+        window._resetTimer = setTimeout(() => { state.confirmReset = false; render(); }, 4000);
+        return;
+      }
+      clearTimeout(window._resetTimer);
+      state.confirmReset = false;
+      state.score = 0;
+      state.studentName = "";
+      state.chapterStats = CHAPTERS.map(ch => ({
+        completed: false, firstTryRight: 0, totalQ: ch.questions.length, answeredMap: {}
+      }));
+      state.screen = "welcome";
+      render();
+      showToast(t("resetDone"), "🧹");
+    }
+
+    function openChapter(chIdx) {
+      state.currentChapterIdx = chIdx;
+      state.currentQuestionIdx = 0;
+      state.screen = "lesson";
+      resetQuestionState();
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function startChapterQuestions() {
+      state.currentQuestionIdx = 0;
+      state.screen = "question";
+      resetQuestionState();
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function resetQuestionState() {
+      state.attemptCount = 0;
+      state.questionResolved = false;
+      state.lastWasCorrect = false;
+      state.selectedOptionIdx = null;
+      const q = getCurrentQuestion();
+      state.blankInputs = (q && q.type === "blank") ? q.answers.map(() => "") : [];
+    }
+
+    function getCurrentChapter() { return CHAPTERS[state.currentChapterIdx]; }
+
+    function getCurrentQuestion() {
+      const ch = getCurrentChapter();
+      return ch ? ch.questions[state.currentQuestionIdx] : null;
+    }
+
+    function selectKahootOption(idx) {
+      if (state.questionResolved) return;
+      const q = getCurrentQuestion();
+      if (!q || q.type !== "kahoot") return;
+      state.selectedOptionIdx = idx;
+      (idx === q.correctIndex) ? handleCorrectAnswer() : handleWrongAnswer();
+    }
+
+    function selectBugLine(idx) {
+      if (state.questionResolved) return;
+      const q = getCurrentQuestion();
+      if (!q || q.type !== "bug") return;
+      state.selectedOptionIdx = idx;
+      (idx === q.bugIndex) ? handleCorrectAnswer() : handleWrongAnswer();
+    }
+
+    function selectAIAnswer(trustChoice) {
+      if (state.questionResolved) return;
+      const q = getCurrentQuestion();
+      if (!q || q.type !== "ai") return;
+      state.selectedOptionIdx = trustChoice ? 1 : 0;
+      (trustChoice === q.correctTrust) ? handleCorrectAnswer() : handleWrongAnswer();
+    }
+
+    function fillBlankFromChip(word) {
+      if (state.questionResolved) return;
+      let targetIdx = state.blankInputs.findIndex(v => v.trim() === "");
+      if (targetIdx === -1) targetIdx = state.blankInputs.length - 1;
+      state.blankInputs[targetIdx] = word;
+      render();
+      const nextEmpty = state.blankInputs.findIndex(v => v.trim() === "");
+      if (nextEmpty !== -1) {
+        const el = document.getElementById(`blank-inp-${nextEmpty}`);
+        if (el) el.focus();
+      }
+    }
+
+    function updateBlankInput(idx, val) {
+      state.blankInputs[idx] = val;
+    }
+
+    function checkBlankAnswer() {
+      if (state.questionResolved) return;
+      const q = getCurrentQuestion();
+      if (!q || q.type !== "blank") return;
+
+      if (state.blankInputs.some(v => v.trim() === "")) {
+        showToast(t("blankEmptyToast"), "✏️");
+        return;
+      }
+
+      const allMatch = q.answers.every((expected, i) => {
+        const userClean = state.blankInputs[i].trim().replace(/^["']|["']$/g, "");
+        const expClean = expected.trim().replace(/^["']|["']$/g, "");
+        return userClean === expClean;
+      });
+
+      allMatch ? handleCorrectAnswer() : handleWrongAnswer();
+    }
+
+    function handleCorrectAnswer() {
+      const chIdx = state.currentChapterIdx;
+      const qIdx = state.currentQuestionIdx;
+      const stat = state.chapterStats[chIdx];
+
+      state.questionResolved = true;
+      state.lastWasCorrect = true;
+      state.focusFeedback = true;
+
+      if (!stat.answeredMap[qIdx]) {
+        stat.answeredMap[qIdx] = true;
+        if (state.attemptCount === 0) {
+          state.score += 100;
+          stat.firstTryRight += 1;
+        } else {
+          state.score += 50;
+        }
+      }
+      SFX.correct();
+      announce(t("correctTitle"));
+      render();
+      burstConfetti(state.attemptCount === 0 ? 60 : 30);
+    }
+
+    function handleWrongAnswer() {
+      state.attemptCount += 1;
+      state.lastWasCorrect = false;
+      state.focusFeedback = true;
+      SFX.wrong();
+
+      if (state.attemptCount >= 2) {
+        state.questionResolved = true;
+        const q = getCurrentQuestion();
+        if (q.type === "blank") state.blankInputs = [...q.answers];
+        const stat = state.chapterStats[state.currentChapterIdx];
+        if (!stat.answeredMap[state.currentQuestionIdx]) {
+          stat.answeredMap[state.currentQuestionIdx] = true;
+          state.score += 25;
+        }
+        announce(t("revealedTitle"));
+      } else {
+        announce(t("hintTitle"));
+      }
+      render();
+    }
+
+    function retryAfterHint() {
+      state.selectedOptionIdx = null;
+      const q = getCurrentQuestion();
+      if (q.type === "blank") {
+        state.blankInputs = state.blankInputs.map((val, idx) =>
+          val.trim() === q.answers[idx] ? val : ""
+        );
+      }
+      render();
+      const firstEmpty = state.blankInputs.findIndex(v => v.trim() === "");
+      const el = firstEmpty !== -1 && document.getElementById(`blank-inp-${firstEmpty}`);
+      if (el) el.focus();
+    }
+
+    function nextQuestionOrFinishChapter() {
+      const ch = getCurrentChapter();
+      if (state.currentQuestionIdx + 1 < ch.questions.length) {
+        state.currentQuestionIdx += 1;
+        resetQuestionState();
+        render();
+      } else {
+        state.chapterStats[state.currentChapterIdx].completed = true;
+        state.screen = "chapterDone";
+        render();
+        SFX.done();
+        burstConfetti(150);
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function goToNextChapterOrCertificate() {
+      if (state.currentChapterIdx + 1 < CHAPTERS.length) {
+        openChapter(state.currentChapterIdx + 1);
+      } else {
+        state.screen = "certificate";
+        render();
+        SFX.done();
+        burstConfetti(220);
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function restartEntireGame() {
+      state.score = 0;
+      state.chapterStats = CHAPTERS.map(ch => ({
+        completed: false, firstTryRight: 0, totalQ: ch.questions.length, answeredMap: {}
+      }));
+      openChapter(0);
+    }
+
+    /* Keyboard shortcuts: 1-4 pick an answer, Enter checks / continues */
+    document.addEventListener("keydown", (e) => {
+      if (state.screen !== "question") return;
+      const q = getCurrentQuestion();
+      if (!q || e.ctrlKey || e.metaKey || e.altKey) return;
+      const tag = ((e.target && e.target.tagName) || "").toLowerCase();
+
+      if (e.key === "Enter") {
+        if (state.questionResolved) {
+          e.preventDefault();
+          nextQuestionOrFinishChapter();
+        } else if (q.type === "blank" && tag === "input") {
+          e.preventDefault();
+          checkBlankAnswer();
+        }
+        return;
+      }
+
+      if (tag === "input" || state.questionResolved) return;
+      const n = parseInt(e.key, 10);
+      if (!Number.isFinite(n)) return;
+      if (q.type === "kahoot" && n >= 1 && n <= q.options.length) selectKahootOption(n - 1);
+      else if (q.type === "ai" && (n === 1 || n === 2)) selectAIAnswer(n === 1);
+      else if (q.type === "bug" && n >= 1 && n <= q.codeLines.length) selectBugLine(n - 1);
+    });
+
+    /* ============================================================================
+       6. UI RENDERERS
+       ============================================================================ */
+    function updateHeaderAndTracker() {
+      document.documentElement.lang = state.lang;
+      document.getElementById("ui-brand-title").textContent = t("brandTitle");
+      document.getElementById("ui-brand-sub").textContent = t("brandSub");
+      document.getElementById("ui-score-val").textContent = state.score;
+      document.getElementById("ui-score-label").textContent = t("stars");
+      document.getElementById("ui-footer-text").textContent = t("footerText");
+
+      const btnSound = document.getElementById("btn-sound");
+      btnSound.textContent = state.soundOn ? "🔊" : "🔇";
+      btnSound.setAttribute("aria-label", t(state.soundOn ? "soundOn" : "soundOff"));
+      btnSound.setAttribute("title", t(state.soundOn ? "soundOn" : "soundOff"));
+
+      const btnEn = document.getElementById("btn-lang-en");
+      const btnRo = document.getElementById("btn-lang-ro");
+      const on = "px-2.5 py-1 rounded-lg text-xs sm:text-sm font-bold transition flex items-center gap-1 bg-amber-400 text-red-950 shadow";
+      const off = "px-2.5 py-1 rounded-lg text-xs sm:text-sm font-bold transition flex items-center gap-1 text-red-100 hover:bg-red-800";
+      btnEn.className = state.lang === "en" ? on : off;
+      btnRo.className = state.lang === "ro" ? on : off;
+      btnEn.setAttribute("aria-pressed", state.lang === "en");
+      btnRo.setAttribute("aria-pressed", state.lang === "ro");
+
+      const trackerBar = document.getElementById("sleigh-tracker-bar");
+      if (state.screen === "welcome") {
+        trackerBar.classList.add("hidden");
+        return;
+      }
+      trackerBar.classList.remove("hidden");
+
+      const completedCount = state.chapterStats.filter(s => s.completed).length;
+      const pct = Math.round((completedCount / CHAPTERS.length) * 100);
+      document.getElementById("ui-tracker-label").textContent = t("trackerLabel");
+      document.getElementById("ui-tracker-pct").textContent = `${pct}%`;
+      document.getElementById("sleigh-progress-fill").style.width = `${Math.max(5, pct)}%`;
+      document.getElementById("sleigh-mover").style.left = `${Math.min(88, Math.max(0, pct - 4))}%`;
+
+      const strip = document.getElementById("chapter-nav-strip");
+      strip.innerHTML = CHAPTERS.map((ch, idx) => {
+        const isCurrent = idx === state.currentChapterIdx && state.screen !== "certificate";
+        const isDone = state.chapterStats[idx].completed;
+        let cls = "shrink-0 px-2.5 py-1 rounded-full text-xs font-bold border transition flex items-center gap-1 cursor-pointer ";
+        if (isCurrent) cls += "bg-red-600 text-white border-red-700 shadow-sm";
+        else if (isDone) cls += "bg-emerald-100 text-emerald-900 border-emerald-300 hover:bg-emerald-200";
+        else cls += "bg-slate-100 text-slate-600 border-slate-200 hover:bg-slate-200";
+        return `
+          <button onclick="openChapter(${idx})" class="${cls}" ${isCurrent ? 'aria-current="step"' : ""}>
+            <span>${isDone ? "✅" : ch.icon}</span>
+            <span>${t("chapterWord")} ${ch.id}: ${ch.shortTitle[state.lang]}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function renderWelcome() {
+      const returning = hasProgress();
+      const totalQ = CHAPTERS.reduce((sum, ch) => sum + ch.questions.length, 0);
+      const displayName = state.studentName || t("defaultElfName");
+
+      const chapterCards = CHAPTERS.map((ch, idx) => {
+        const done = state.chapterStats[idx].completed;
+        return `
+        <button
+          onclick="startAdventure(${idx})"
+          class="text-left p-3.5 rounded-2xl ${done ? "bg-emerald-50 border-emerald-300" : "bg-red-50/80 border-red-100"} hover:bg-amber-50 border-2 hover:border-amber-400 transition flex items-center gap-3 group shadow-sm cursor-pointer"
+        >
+          <div class="w-10 h-10 rounded-xl bg-white flex items-center justify-center text-xl shadow-sm group-hover:scale-110 transition">
+            ${done ? "✅" : ch.icon}
+          </div>
+          <div class="min-w-0">
+            <div class="text-xs font-extrabold text-red-700 uppercase tracking-wider">${t("chapterWord")} ${ch.id}</div>
+            <div class="font-display font-bold text-slate-800 text-sm truncate">${ch.shortTitle[state.lang]}</div>
+          </div>
+        </button>`;
+      }).join("");
+
+      return `
+        <div class="bg-white rounded-3xl shadow-2xl border-4 border-amber-300 overflow-hidden animate-pop">
+          <div class="bg-gradient-to-r from-red-700 via-red-600 to-emerald-700 p-6 sm:p-10 text-white text-center relative overflow-hidden">
+            <div class="inline-block bg-amber-300 text-red-950 font-extrabold text-xs sm:text-sm px-4 py-1 rounded-full mb-4 shadow">
+              ${t("welcomeBadge")}
+            </div>
+            <div class="text-5xl sm:text-6xl mb-3 animate-float" aria-hidden="true">🎅🛷🦌🎄</div>
+            <h1 class="text-2xl sm:text-4xl font-bold mb-3 drop-shadow">${t("welcomeHeadline")}</h1>
+            <p class="text-red-50 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">${t("welcomeDesc")}</p>
+            <div class="inline-block mt-4 bg-white/15 border border-white/30 text-white font-bold text-xs sm:text-sm px-4 py-1.5 rounded-full">
+              ${t("welcomeStats", { ch: CHAPTERS.length, q: totalQ })}
+            </div>
+          </div>
+
+          <div class="p-6 sm:p-8">
+            <div class="max-w-md mx-auto bg-amber-50/90 border-2 border-amber-200 rounded-2xl p-5 mb-6 shadow-inner">
+              ${returning ? `
+                <div class="text-center font-display font-bold text-emerald-800 text-lg mb-3">
+                  ${t("welcomeBack", { name: escapeHtml(displayName) })}
+                </div>
+                <button
+                  onclick="continueAdventure()"
+                  class="mb-4 w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white font-display font-bold text-lg shadow-lg transform hover:-translate-y-0.5 transition cursor-pointer"
+                >
+                  ${t("continueBtn")}
+                </button>
+              ` : ""}
+              <label for="student-name-input" class="block font-display font-bold text-slate-800 text-base mb-2">
+                🧝 ${t("nameLabel")}
+              </label>
+              <input
+                id="student-name-input"
+                type="text"
+                maxlength="40"
+                autocomplete="off"
+                value="${escapeAttr(state.studentName)}"
+                oninput="setStudentName(this.value)"
+                placeholder="${escapeAttr(t("namePlaceholder"))}"
+                class="w-full px-4 py-3 rounded-xl border-2 border-amber-300 focus:border-red-500 focus:outline-none font-bold text-slate-800 bg-white text-base"
+              />
+              <button
+                onclick="startAdventure(0)"
+                class="mt-4 w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-emerald-600 to-green-600 hover:from-emerald-500 hover:to-green-500 text-white font-display font-bold text-lg shadow-lg transform hover:-translate-y-0.5 transition cursor-pointer"
+              >
+                ${t("startBtn")}
+              </button>
+              ${returning ? `
+                <button
+                  onclick="resetProgress()"
+                  class="mt-3 w-full py-2 px-4 rounded-xl text-sm font-bold transition cursor-pointer ${state.confirmReset ? "bg-red-600 text-white" : "text-slate-500 hover:text-red-700 hover:bg-red-50"}"
+                >
+                  ${state.confirmReset ? t("resetConfirm") : t("resetBtn")}
+                </button>
+              ` : ""}
+            </div>
+
+            <div>
+              <p class="text-center text-xs sm:text-sm font-bold text-slate-500 uppercase tracking-wider mb-3">${t("jumpLabel")}</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">${chapterCards}</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderLesson() {
+      const ch = getCurrentChapter();
+      const L = ch.lesson;
+      const bulletsHtml = L.bullets[state.lang]
+        .map(b => `<li class="flex items-start gap-2.5"><span class="text-emerald-600 font-bold mt-0.5" aria-hidden="true">🎁</span><span>${b}</span></li>`)
+        .join("");
+
+      return `
+        <div class="bg-white rounded-3xl shadow-2xl border-4 border-emerald-500/80 overflow-hidden animate-pop">
+          <div class="bg-gradient-to-r from-emerald-700 to-green-600 px-6 py-5 text-white flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <span class="inline-block bg-amber-300 text-emerald-950 text-xs font-extrabold px-3 py-1 rounded-full mb-1.5">${t("lessonBadge")}</span>
+              <h2 class="text-xl sm:text-2xl font-bold flex items-center gap-2">
+                <span aria-hidden="true">${ch.icon}</span>
+                <span>${ch.title[state.lang]}</span>
+              </h2>
+            </div>
+          </div>
+
+          <div class="p-6 sm:p-8 space-y-6">
+            <div class="bg-red-50/90 border-2 border-red-200 rounded-2xl p-5 text-slate-800 text-base sm:text-lg leading-relaxed">
+              ${L.story[state.lang]}
+            </div>
+
+            <ul class="space-y-2.5 text-slate-700 text-sm sm:text-base bg-emerald-50/60 border border-emerald-200 rounded-2xl p-5">
+              ${bulletsHtml}
+            </ul>
+
+            <div>
+              <div class="text-sm font-extrabold text-slate-600 mb-2">${t("exampleTitle")}</div>
+              <div class="code-window">
+                <div class="code-window-header">
+                  <div class="flex items-center gap-2">
+                    <span class="w-3 h-3 rounded-full bg-red-500"></span>
+                    <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                    <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                    <span class="ml-2 text-xs font-code text-slate-400">north_pole_lesson_${ch.id}.py</span>
+                  </div>
+                  <span class="text-xs text-amber-300 font-bold">Python 3</span>
+                </div>
+                <pre class="p-4 sm:p-5 text-sm sm:text-base font-code text-slate-100 overflow-x-auto leading-relaxed"><code>${highlightPython(L.code)}</code></pre>
+              </div>
+
+              <div class="terminal-box mt-3">
+                <div class="terminal-head">${t("outputTitle")}</div>
+                <div class="terminal-body">${escapeHtml(L.output[state.lang])}</div>
+              </div>
+            </div>
+
+            <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-5">
+              <div class="font-display font-bold text-amber-900 text-base mb-1">${t("tipTitle")}</div>
+              <p class="text-amber-950 text-sm sm:text-base leading-relaxed">${L.tip[state.lang]}</p>
+            </div>
+
+            <div class="pt-2 flex justify-end">
+              <button
+                onclick="startChapterQuestions()"
+                class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white font-display font-bold text-lg shadow-lg transform hover:-translate-y-0.5 transition cursor-pointer"
+              >
+                ${t("startQuizBtn")}
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderQuestion() {
+      const ch = getCurrentChapter();
+      const q = getCurrentQuestion();
+      const qNum = state.currentQuestionIdx + 1;
+      const qTotal = ch.questions.length;
+
+      const badgeMap = { kahoot: "typeKahoot", blank: "typeBlank", bug: "typeBug", ai: "typeAI" };
+      const typeBadge = t(badgeMap[q.type]);
+
+      let interactiveBody = "";
+
+      /* --- TYPE A: KAHOOT-STYLE CODE SNAPSHOT + 4 SHAPE BUTTONS --- */
+      if (q.type === "kahoot") {
+        const kahootStyles = [
+          { cls: "kahoot-red", shape: "▲" },
+          { cls: "kahoot-blue", shape: "◆" },
+          { cls: "kahoot-yellow", shape: "●" },
+          { cls: "kahoot-green", shape: "■" }
+        ];
+
+        const buttonsHtml = q.options.map((opt, idx) => {
+          const st = kahootStyles[idx % 4];
+          let extraRing = "";
+          let statusIcon = "";
+
+          if (state.questionResolved) {
+            if (idx === q.correctIndex) {
+              extraRing = "ring-4 ring-emerald-300 scale-[1.02]";
+              statusIcon = "✅";
+            } else if (idx === state.selectedOptionIdx) {
+              extraRing = "opacity-55 ring-4 ring-red-900";
+              statusIcon = "❌";
+            } else {
+              extraRing = "opacity-45";
+            }
+          } else if (state.attemptCount === 1 && idx === state.selectedOptionIdx) {
+            extraRing = "opacity-60 ring-4 ring-amber-300 animate-shake";
+            statusIcon = "❌";
+          }
+
+          return `
+            <button
+              onclick="selectKahootOption(${idx})"
+              ${state.questionResolved ? "disabled" : ""}
+              class="kahoot-btn ${st.cls} ${extraRing} text-white rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-3 text-left font-bold text-base sm:text-lg cursor-pointer"
+            >
+              <div class="flex items-center gap-3">
+                <span class="w-9 h-9 rounded-xl bg-black/20 flex items-center justify-center text-xl shrink-0" aria-hidden="true">${st.shape}</span>
+                <span class="font-code">${escapeHtml(opt[state.lang])}</span>
+              </div>
+              <span class="flex items-center gap-2 shrink-0">
+                <span class="hidden sm:inline text-xs font-extrabold bg-black/20 rounded-md px-1.5 py-0.5" aria-hidden="true">${idx + 1}</span>
+                <span class="text-xl">${statusIcon}</span>
+              </span>
+            </button>
+          `;
+        }).join("");
+
+        interactiveBody = `
+          <p class="text-slate-700 text-base sm:text-lg font-semibold leading-relaxed">${q.context[state.lang]}</p>
+
+          <div class="code-window my-4">
+            <div class="code-window-header">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-red-500"></span>
+                <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                <span class="ml-2 text-xs font-code text-slate-400">elf_challenge.py</span>
+              </div>
+              <span class="text-xs text-sky-300 font-bold">Output?</span>
+            </div>
+            <pre class="p-4 sm:p-5 text-sm sm:text-base font-code text-slate-100 overflow-x-auto leading-relaxed"><code>${highlightPython(q.code)}</code></pre>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">${buttonsHtml}</div>
+          ${!state.questionResolved ? `<p class="hidden sm:block text-xs text-slate-400 font-semibold text-center pt-1">⌨️ ${t("keyHint")}</p>` : ""}
+        `;
+      }
+
+      /* --- TYPE B: GUIDED FILL-IN-THE-BLANKS --- */
+      if (q.type === "blank") {
+        const renderedLines = q.codeLines.map(line => {
+          let processed = escapeHtml(line);
+          processed = processed.replace(/___BLANK_(\d+)___/g, (_, idxStr) => {
+            const bIdx = Number(idxStr);
+            const rawVal = state.blankInputs[bIdx] || "";
+            const curVal = escapeAttr(rawVal);
+            let statusCls = "";
+            if (state.questionResolved) {
+              statusCls = "correct";
+            } else if (state.attemptCount === 1 && rawVal !== "") {
+              statusCls = rawVal.trim() === q.answers[bIdx] ? "correct" : "wrong";
+            }
+            return `<input
+              id="blank-inp-${bIdx}"
+              type="text"
+              value="${curVal}"
+              ${state.questionResolved ? "disabled" : ""}
+              oninput="updateBlankInput(${bIdx}, this.value)"
+              placeholder="?"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              aria-label="Blank ${bIdx + 1}"
+              class="blank-input ${statusCls}"
+            />`;
+          });
+          return `<div class="min-h-[2.1rem] flex flex-wrap items-center whitespace-pre">${processed}</div>`;
+        }).join("");
+
+        const chipsHtml = q.wordBank.map(word => `
+          <button
+            type="button"
+            onclick="fillBlankFromChip('${word}')"
+            ${state.questionResolved ? "disabled" : ""}
+            class="px-3.5 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-300 text-amber-950 border-2 border-amber-300 font-code font-bold text-sm transition shadow-sm disabled:opacity-50 cursor-pointer"
+          >${word}</button>
+        `).join("");
+
+        interactiveBody = `
+          <p class="text-slate-700 text-base sm:text-lg font-semibold leading-relaxed">${q.context[state.lang]}</p>
+
+          <div class="code-window my-4">
+            <div class="code-window-header">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-red-500"></span>
+                <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                <span class="ml-2 text-xs font-code text-slate-400">fill_the_code.py</span>
+              </div>
+              <span class="text-xs text-amber-300 font-bold">Python 3</span>
+            </div>
+            <div class="p-4 sm:p-5 text-sm sm:text-base font-code text-slate-100 space-y-2 overflow-x-auto">${renderedLines}</div>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5">
+            <div class="text-xs font-bold text-slate-500 mb-2">${t("wordBankLabel")}</div>
+            <div class="flex flex-wrap gap-2">${chipsHtml}</div>
+          </div>
+
+          ${!state.questionResolved ? `
+            <div class="pt-2">
+              <button
+                onclick="checkBlankAnswer()"
+                class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-600 to-green-600 hover:from-emerald-500 hover:to-green-500 text-white font-display font-bold text-lg shadow-lg transition cursor-pointer"
+              >${t("checkBtn")}</button>
+            </div>
+          ` : ""}
+        `;
+      }
+
+      /* --- TYPE C: FIND THE BUG (click the broken line) --- */
+      if (q.type === "bug") {
+        const linesHtml = q.codeLines.map((line, idx) => {
+          let cls = "bg-slate-800 hover:bg-slate-700 border-slate-600";
+          let icon = "";
+          if (state.questionResolved) {
+            if (idx === q.bugIndex) { cls = "bg-emerald-900/80 border-emerald-400"; icon = "✅"; }
+            else if (idx === state.selectedOptionIdx) { cls = "bg-red-950 border-red-500 opacity-80"; icon = "❌"; }
+            else { cls = "bg-slate-800 border-slate-700 opacity-60"; }
+          } else if (state.attemptCount === 1 && idx === state.selectedOptionIdx) {
+            cls = "bg-amber-950 border-amber-400 animate-shake";
+            icon = "❌";
+          }
+          return `
+            <button
+              type="button"
+              onclick="selectBugLine(${idx})"
+              ${state.questionResolved ? "disabled" : ""}
+              aria-label="Line ${idx + 1}: ${escapeAttr(line.trim())}"
+              class="w-full text-left flex items-center gap-3 px-3 py-2 rounded-xl border-2 transition cursor-pointer ${cls}"
+            >
+              <span class="w-5 text-right text-slate-500 text-xs font-code shrink-0" aria-hidden="true">${idx + 1}</span>
+              <span class="flex-1 font-code text-sm sm:text-base text-slate-100 whitespace-pre overflow-x-auto"><code>${highlightPython(line)}</code></span>
+              <span class="text-lg shrink-0">${icon}</span>
+            </button>
+          `;
+        }).join("");
+
+        interactiveBody = `
+          <p class="text-slate-700 text-base sm:text-lg font-semibold leading-relaxed">${q.context[state.lang]}</p>
+
+          <div class="code-window my-4">
+            <div class="code-window-header">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-red-500"></span>
+                <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                <span class="ml-2 text-xs font-code text-slate-400">buggy_program.py</span>
+              </div>
+              <span class="text-xs text-red-300 font-bold">🐞 Bug!</span>
+            </div>
+            <div class="p-3 sm:p-4 space-y-2">${linesHtml}</div>
+          </div>
+          ${!state.questionResolved ? `<p class="text-center font-display font-bold text-slate-700 text-base">${t("bugPrompt")}</p>` : ""}
+        `;
+      }
+
+      /* --- TYPE D: AI TRUST / SCENARIO CARD --- */
+      if (q.type === "ai") {
+        const yesSelected = state.selectedOptionIdx === 1;
+        const noSelected = state.selectedOptionIdx === 0;
+
+        let yesStyle = "kahoot-green";
+        let noStyle = "kahoot-red";
+
+        if (state.questionResolved) {
+          if (q.correctTrust) { yesStyle += " ring-4 ring-emerald-300 scale-[1.02]"; noStyle += " opacity-45"; }
+          else { noStyle += " ring-4 ring-emerald-300 scale-[1.02]"; yesStyle += " opacity-45"; }
+        } else if (state.attemptCount === 1) {
+          if (yesSelected) yesStyle += " opacity-60 ring-4 ring-amber-300";
+          if (noSelected) noStyle += " opacity-60 ring-4 ring-amber-300";
+        }
+
+        interactiveBody = `
+          <div class="bg-slate-900 text-white rounded-2xl p-5 border-2 border-sky-400/50 shadow-lg my-2">
+            <div class="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-sky-300 mb-2">
+              <span>${q.sender[state.lang]}</span>
+            </div>
+            <div class="bg-slate-800 rounded-2xl rounded-tl-none p-4 text-base sm:text-lg leading-relaxed text-slate-100 border border-slate-700">
+              ${q.message[state.lang]}
+            </div>
+          </div>
+
+          <p class="font-display font-bold text-center text-slate-800 text-lg sm:text-xl pt-2">${t("aiQuestionPrompt")}</p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+            <button
+              onclick="selectAIAnswer(true)"
+              ${state.questionResolved ? "disabled" : ""}
+              class="kahoot-btn ${yesStyle} text-white rounded-2xl p-5 font-display font-bold text-lg sm:text-xl flex items-center justify-center gap-2 cursor-pointer"
+            >${t("aiYes")}</button>
+            <button
+              onclick="selectAIAnswer(false)"
+              ${state.questionResolved ? "disabled" : ""}
+              class="kahoot-btn ${noStyle} text-white rounded-2xl p-5 font-display font-bold text-lg sm:text-xl flex items-center justify-center gap-2 cursor-pointer"
+            >${t("aiNo")}</button>
+          </div>
+        `;
+      }
+
+      /* --- FEEDBACK / HINT / EXPLANATION PANEL --- */
+      let feedbackPanel = "";
+      if (state.attemptCount === 1 && !state.questionResolved) {
+        feedbackPanel = `
+          <div id="feedback-panel" tabindex="-1" class="mt-6 bg-amber-50 border-2 border-amber-400 rounded-2xl p-5 animate-pop focus:outline-none">
+            <div class="font-display font-bold text-amber-900 text-lg mb-1">${t("hintTitle")}</div>
+            <p class="text-amber-950 text-sm sm:text-base leading-relaxed mb-3">${q.hint[state.lang]}</p>
+            ${q.type === "blank" ? `
+              <button
+                onclick="retryAfterHint()"
+                class="px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm shadow transition cursor-pointer"
+              >${t("tryAgainBtn")}</button>
+            ` : ""}
+          </div>
+        `;
+      } else if (state.questionResolved) {
+        const isLastQ = state.currentQuestionIdx + 1 >= ch.questions.length;
+        const boxStyle = state.lastWasCorrect
+          ? "bg-emerald-50 border-emerald-500 text-emerald-950"
+          : "bg-sky-50 border-sky-400 text-sky-950";
+        const heading = state.lastWasCorrect ? t("correctTitle") : t("revealedTitle");
+
+        feedbackPanel = `
+          <div id="feedback-panel" tabindex="-1" class="mt-6 ${boxStyle} border-2 rounded-2xl p-5 animate-pop focus:outline-none">
+            <div class="font-display font-bold text-lg sm:text-xl mb-1.5">${heading}</div>
+            <p class="text-sm sm:text-base leading-relaxed mb-4">
+              <strong class="underline">${t("whyLabel")}</strong>${q.explanation[state.lang]}
+            </p>
+            <div class="flex justify-end">
+              <button
+                onclick="nextQuestionOrFinishChapter()"
+                class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white font-display font-bold text-base sm:text-lg shadow-lg transition cursor-pointer"
+              >${isLastQ ? t("finishChapterBtn") : t("nextQuestionBtn")}</button>
+            </div>
+          </div>
+        `;
+      }
+
+      /* Question progress dots */
+      const dots = ch.questions.map((_, i) => {
+        const done = state.chapterStats[state.currentChapterIdx].answeredMap[i];
+        const isCur = i === state.currentQuestionIdx;
+        return `<span class="w-2.5 h-2.5 rounded-full ${done ? "bg-emerald-400" : isCur ? "bg-amber-300" : "bg-slate-600"}"></span>`;
+      }).join("");
+
+      return `
+        <div class="bg-white rounded-3xl shadow-2xl border-4 border-red-500/80 overflow-hidden animate-pop">
+          <div class="bg-slate-900 text-white px-6 py-4 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="text-xl" aria-hidden="true">${ch.icon}</span>
+              <span class="font-display font-bold text-amber-300 text-sm sm:text-base">${ch.shortTitle[state.lang]}</span>
+            </div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="bg-red-600 text-white text-xs font-extrabold px-3 py-1 rounded-full">${typeBadge}</span>
+              <span class="bg-slate-700 text-slate-200 text-xs font-bold px-3 py-1 rounded-full flex items-center gap-2">
+                ${t("questionCounter", { curr: qNum, total: qTotal })}
+                <span class="flex items-center gap-1" aria-hidden="true">${dots}</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="p-6 sm:p-8 space-y-4">
+            ${interactiveBody}
+            ${feedbackPanel}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderChapterDone() {
+      const ch = getCurrentChapter();
+      const stat = state.chapterStats[state.currentChapterIdx];
+      const isFinalChapter = state.currentChapterIdx + 1 >= CHAPTERS.length;
+      const starRow = "⭐".repeat(stat.firstTryRight) + "☆".repeat(Math.max(0, stat.totalQ - stat.firstTryRight));
+
+      return `
+        <div class="bg-white rounded-3xl shadow-2xl border-4 border-amber-400 p-6 sm:p-10 text-center animate-pop">
+          <div class="text-6xl mb-4 animate-float" aria-hidden="true">🎁🌟🎄</div>
+          <h2 class="text-2xl sm:text-4xl font-bold text-red-700 mb-2">${t("chapterDoneTitle")}</h2>
+          <p class="text-lg font-display font-semibold text-emerald-700 mb-4">${ch.title[state.lang]}</p>
+          <div class="max-w-md mx-auto bg-amber-50 border-2 border-amber-200 rounded-2xl p-4 mb-4">
+            <div class="text-3xl mb-1" aria-hidden="true">${starRow}</div>
+            <p class="text-slate-700 font-bold text-base">${t("chapterScoreText", { right: stat.firstTryRight, total: stat.totalQ })}</p>
+            <p class="text-xs text-slate-500 mt-1">${t("chapterDoneSub")}</p>
+          </div>
+
+          <div class="max-w-md mx-auto bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4 mb-6 text-left">
+            <div class="font-display font-bold text-emerald-900 text-base mb-1">${t("recapTitle")}</div>
+            <p class="text-emerald-950 text-sm sm:text-base leading-relaxed">${ch.lesson.recap[state.lang]}</p>
+          </div>
+
+          <button
+            onclick="goToNextChapterOrCertificate()"
+            class="px-8 py-4 rounded-2xl bg-gradient-to-r from-emerald-600 to-green-600 hover:from-emerald-500 hover:to-green-500 text-white font-display font-bold text-lg sm:text-xl shadow-xl transform hover:-translate-y-0.5 transition cursor-pointer"
+          >${isFinalChapter ? t("viewCertBtn") : t("nextChapterBtn")}</button>
+        </div>
+      `;
+    }
+
+    function getRankLabel() {
+      const right = state.chapterStats.reduce((sum, s) => sum + s.firstTryRight, 0);
+      const total = state.chapterStats.reduce((sum, s) => sum + s.totalQ, 0);
+      const ratio = total ? right / total : 0;
+      if (ratio >= 0.9) return t("rankMaster");
+      if (ratio >= 0.65) return t("rankSenior");
+      return t("rankRising");
+    }
+
+    function renderCertificate() {
+      const completedTotal = state.chapterStats.filter(s => s.completed).length;
+      const displayName = state.studentName || t("defaultElfName");
+      const dateStr = new Date().toLocaleDateString(state.lang === "ro" ? "ro-RO" : "en-GB", {
+        day: "numeric", month: "long", year: "numeric"
+      });
+
+      const breakdownRows = CHAPTERS.map((ch, idx) => {
+        const st = state.chapterStats[idx];
+        return `
+          <div class="flex items-center justify-between py-2 px-3 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm">
+            <div class="flex items-center gap-2 font-bold text-slate-700">
+              <span aria-hidden="true">${ch.icon}</span>
+              <span>${ch.shortTitle[state.lang]}</span>
+            </div>
+            <div class="font-extrabold ${st.completed ? "text-emerald-700" : "text-slate-400"}">
+              ${st.completed ? `✅ ${st.firstTryRight}/${st.totalQ} ⭐` : "—"}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      return `
+        <div class="space-y-6 animate-pop">
+          <div id="certificate-card" class="bg-gradient-to-b from-amber-50 via-white to-red-50 rounded-3xl shadow-2xl border-8 border-double border-red-700 p-6 sm:p-10 text-center relative overflow-hidden">
+            <div class="text-4xl sm:text-5xl mb-3" aria-hidden="true">🏆🎅🎄🦌🏆</div>
+            <div class="text-xs sm:text-sm font-extrabold tracking-widest uppercase text-emerald-700 mb-1">${t("certSub")}</div>
+            <h1 class="text-2xl sm:text-4xl font-bold text-red-800 mb-4">${t("certHeader")}</h1>
+
+            <p class="text-slate-600 text-sm sm:text-base mb-2">${t("certPresentedTo")}</p>
+            <div class="inline-block px-8 py-2.5 my-2 rounded-2xl bg-white border-2 border-amber-400 shadow-sm">
+              <span class="font-display text-2xl sm:text-4xl font-bold text-red-700">${escapeHtml(displayName)}</span>
+            </div>
+
+            <p class="max-w-xl mx-auto text-slate-700 text-sm sm:text-base leading-relaxed mt-3 mb-4">${t("certBody")}</p>
+
+            <div class="inline-block bg-white border-2 border-emerald-300 rounded-2xl px-5 py-2 mb-5">
+              <div class="text-xs font-extrabold uppercase text-slate-500">${t("certRankLabel")}</div>
+              <div class="font-display font-bold text-lg sm:text-xl text-emerald-800">${getRankLabel()}</div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4 max-w-md mx-auto mb-6">
+              <div class="bg-amber-100/90 border-2 border-amber-300 rounded-2xl p-3.5">
+                <div class="text-2xl sm:text-3xl font-display font-bold text-amber-800">⭐ ${state.score}</div>
+                <div class="text-xs font-bold text-amber-900 uppercase">${t("certTotalStars")}</div>
+              </div>
+              <div class="bg-emerald-100/90 border-2 border-emerald-300 rounded-2xl p-3.5">
+                <div class="text-2xl sm:text-3xl font-display font-bold text-emerald-800">🎄 ${completedTotal}/${CHAPTERS.length}</div>
+                <div class="text-xs font-bold text-emerald-900 uppercase">${t("certChaptersDone")}</div>
+              </div>
+            </div>
+
+            <div class="max-w-2xl mx-auto text-left bg-white/90 rounded-2xl p-4 border border-red-200">
+              <div class="text-xs font-extrabold uppercase text-slate-500 mb-2.5">${t("certBreakdownTitle")}</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${breakdownRows}</div>
+            </div>
+
+            <p class="text-xs text-slate-500 font-semibold mt-5">${t("certDate", { date: dateStr })}</p>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center gap-3 no-print">
+            <button onclick="window.print()" class="px-6 py-3.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-red-950 font-display font-bold text-base shadow-lg transition cursor-pointer">${t("printCertBtn")}</button>
+            <button onclick="openChapter(0)" class="px-6 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-display font-bold text-base shadow-lg transition cursor-pointer">${t("reviewMistakesBtn")}</button>
+            <button onclick="restartEntireGame()" class="px-6 py-3.5 rounded-2xl bg-red-700 hover:bg-red-600 text-white font-display font-bold text-base shadow-lg transition cursor-pointer">${t("restartBtn")}</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function render() {
+      updateHeaderAndTracker();
+      const main = document.getElementById("app-main");
+      if (state.screen === "welcome") main.innerHTML = renderWelcome();
+      else if (state.screen === "lesson") main.innerHTML = renderLesson();
+      else if (state.screen === "question") main.innerHTML = renderQuestion();
+      else if (state.screen === "chapterDone") main.innerHTML = renderChapterDone();
+      else if (state.screen === "certificate") main.innerHTML = renderCertificate();
+
+      if (state.focusFeedback) {
+        state.focusFeedback = false;
+        const fp = document.getElementById("feedback-panel");
+        if (fp) {
+          fp.focus({ preventScroll: true });
+          fp.scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "nearest" });
+        }
+      }
+      saveProgress();
+    }
+
+    /* ============================================================================
+       7. GENTLE SNOWFALL BACKGROUND ANIMATION
+       ============================================================================ */
+    function initSnowfall() {
+      if (reducedMotion()) return;
+      const canvas = document.getElementById("snow-canvas");
+      const ctx = canvas.getContext("2d");
+      const flakes = [];
+
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      window.addEventListener("resize", resize);
+      resize();
+
+      const flakeCount = Math.min(65, Math.floor(window.innerWidth / 18));
+      for (let i = 0; i < flakeCount; i++) {
+        flakes.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 3 + 1.5,
+          speedY: Math.random() * 0.9 + 0.35,
+          drift: Math.random() * 0.6 - 0.3
+        });
+      }
+
+      function animateSnow() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = "rgba(255, 255, 255, 0.72)";
+        ctx.beginPath();
+        for (const f of flakes) {
+          ctx.moveTo(f.x, f.y);
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          f.y += f.speedY;
+          f.x += f.drift;
+          if (f.y > canvas.height) { f.y = -5; f.x = Math.random() * canvas.width; }
+          if (f.x > canvas.width) f.x = 0;
+          if (f.x < 0) f.x = canvas.width;
+        }
+        ctx.fill();
+        requestAnimationFrame(animateSnow);
+      }
+      animateSnow();
+    }
+
+    window.onload = function () {
+      loadProgress();
+      initSnowfall();
+      render();
+    };
+  </script>
+</body>
+</html>
